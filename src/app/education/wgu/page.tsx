@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
   title: 'WGU — BS-IT & MBA-ITM | Clarke Moyer',
@@ -113,6 +114,12 @@ export default function WGUPage() {
           >
             SEE CLARKE&rsquo;S WGU REFERRAL PAGE →
           </Link>
+          <ConsultCta
+            className="mt-10"
+            heading="Planning a degree or career move in IT?"
+            body="Clarke earned both his BS-IT and MBA-ITM at WGU. Book a Walk and Talk to map out which degree and certifications fit your goals."
+            showContact
+          />
         </div>
       </section>
     </>
