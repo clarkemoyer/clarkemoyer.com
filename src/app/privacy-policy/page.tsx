@@ -113,24 +113,11 @@ export default function PrivacyPolicy() {
               </li>
             </ul>
             <p className="text-gray-700 mt-2">
-              <strong>A human stays in charge.</strong> Clarke reviews and approves anything
-              client-facing before it is final, apart from a first automated greeting to a new
-              contact, which says it comes from an assistant. AI is not used to make automated
-              decisions that have legal or similarly significant effects on you.
-            </p>
-            <p className="text-gray-700 mt-2">
-              <strong>Who provides these tools.</strong> The tools come from established US providers,
-              including Microsoft (Microsoft 365 Copilot and Teams), Anthropic (Claude), and the AI
-              features built into the phone and texting, CRM, payment, and analytics services Clarke
-              uses. Each provider handles data under its own privacy terms. Where the option exists,
-              Clarke uses business versions or settings under which providers do not train their
-              models on your content. Your information is never sold, and it is not used to build
-              advertising profiles.
-            </p>
-            <p className="text-gray-700 mt-2">
-              <strong>Your choice.</strong> If you would rather your messages or sessions not be
-              handled by AI tools, tell Clarke before or during an engagement and he will explain what
-              can be done without them.
+              These tools come from multiple AI providers, and the AI features built into the other
+              services Clarke uses. Information you share may be sent to them to carry out these tasks,
+              and each provider handles it under its own terms. When a text or message is sent
+              automatically by an AI assistant without Clarke reviewing it, it identifies itself as
+              automated.
             </p>
           </section>
 
@@ -222,13 +209,9 @@ export default function PrivacyPolicy() {
                     </td>
                   </tr>
                   <tr>
-                    <td className="p-3 border border-gray-200">Microsoft 365 Copilot and Anthropic Claude</td>
-                    <td className="p-3 border border-gray-200">AI drafting, summaries, notes and analysis (see section 4)</td>
-                    <td className="p-3 border border-gray-200">
-                      <a href="https://privacy.microsoft.com/privacystatement" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Microsoft</a>
-                      {', '}
-                      <a href="https://www.anthropic.com/legal/privacy" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Anthropic</a>
-                    </td>
+                    <td className="p-3 border border-gray-200">AI tools (multiple providers)</td>
+                    <td className="p-3 border border-gray-200">Drafting, replies, summaries, notes, CRM and analysis (see section 4)</td>
+                    <td className="p-3 border border-gray-200">Each AI provider, under its own terms</td>
                   </tr>
                   <tr className="bg-gray-50">
                     <td className="p-3 border border-gray-200">Google Analytics 4 (via GTM)</td>
