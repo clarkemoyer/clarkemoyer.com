@@ -2,14 +2,50 @@
 
 The site pushes conversion events to the GTM `dataLayer` from
 `src/components/ConversionTracker.tsx` (logic in `src/lib/analytics.ts`).
-A push happens **only** when the visitor has saved cookie consent with
-analytics enabled. Visitors who decline, or who have not answered the banner,
-send nothing.
+A push happens only when analytics consent applies (`src/lib/consent.ts`):
+
+- **EEA, UK, Switzerland** (guessed from the browser time zone; any
+  `Europe/*` zone counts, and an unknown zone falls back to opt-in): only after
+  the visitor accepts.
+- **Everywhere else (mainly the US):** by default, unless the visitor declined
+  or the browser sends Global Privacy Control.
+
+Microsoft Clarity runs only after an explicit Accept, in every region.
 
 GTM (`GTM-5JL6TDQW`) forwards them to GA4 (`G-C2Q1HC0GVQ`). That setup went
 live on 2026-12-01 as GTM version 5 and is described under "Current setup"
 below. The "GTM setup" and "GA4 setup" sections further down are kept as the
 from-scratch reference.
+
+## Consent signals
+
+On every page load the cookie banner pushes:
+
+```js
+gtag('consent', 'update', {
+  analytics_storage,
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+})
+dataLayer.push({
+  event: 'consent_update',
+  analytics_consent: 'granted' | 'denied', // drives the Google Tag (GA4)
+  analytics_consent_explicit: 'granted' | 'denied', // granted only after Accept; drives Clarity
+  marketing_consent: 'denied',
+})
+```
+
+`src/app/layout.tsx` sets Consent Mode v2 defaults (everything denied) before
+GTM loads. This is Consent Mode "basic": the Google Tag does not fire at all
+until `consent_update` grants analytics, so no cookieless pings are sent.
+
+GTM version 6 (staged 2026-12-01, publish before merging the region-consent PR)
+moves `Microsoft Clarity - Official` to the trigger
+`CE - Analytics consent explicit` (`consent_update` where
+`{{DLV - analytics_consent_explicit}}` equals `granted`). Publish it first:
+until the site code deploys, the site never sends that field, so Clarity
+simply pauses; the reverse order would let Clarity run by default in the US.
 
 ## Current setup (live since 2026-12-01)
 
