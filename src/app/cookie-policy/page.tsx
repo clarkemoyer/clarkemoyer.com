@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import CookiePreferencesButton from '@/components/cookie-preferences-button'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   description: 'Cookie Policy for clarkemoyer.com',
 }
 
-const LAST_UPDATED = 'April 2026'
+const LAST_UPDATED = 'December 2026'
 
 export default function CookiePolicy() {
   return (
@@ -30,8 +31,16 @@ export default function CookiePolicy() {
           <section>
             <h2 className="text-xl font-bold text-gray-900">2. How This Site Uses Cookies</h2>
             <p className="text-gray-700">
-              This site uses cookies to store your cookie consent preferences, and optionally to
-              analyze traffic — only with your explicit consent.
+              This site uses cookies to store your privacy choice and to analyze traffic. Whether
+              analytics cookies are set before you choose depends on your region: visitors in the
+              European Economic Area, United Kingdom and Switzerland are opt-in; elsewhere, Google
+              Analytics runs by default and you can opt out. Microsoft Clarity runs only after you
+              choose &quot;Accept All&quot;. A Global Privacy Control signal is treated as an opt-out.
+              See section 4 of the{' '}
+              <a href="/privacy-policy" className="text-blue-600 hover:underline">
+                Privacy Policy
+              </a>{' '}
+              for details.
             </p>
           </section>
 
@@ -43,19 +52,50 @@ export default function CookiePolicy() {
                 consent choice). Always active.
               </li>
               <li>
-                <strong>Analytics:</strong> Help understand how visitors use the site (e.g. Google
-                Analytics, Microsoft Clarity). Opt-in only.
+                <strong>Analytics:</strong> Help understand how visitors use the site (Google
+                Analytics, Microsoft Clarity). Region-dependent, as described above.
               </li>
-
             </ul>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-gray-700 border-collapse mt-4">
+                <thead>
+                  <tr className="bg-gray-100">
+                    <th className="text-left p-3 border border-gray-200 font-semibold">Cookie or storage</th>
+                    <th className="text-left p-3 border border-gray-200 font-semibold">Set by</th>
+                    <th className="text-left p-3 border border-gray-200 font-semibold">Purpose</th>
+                    <th className="text-left p-3 border border-gray-200 font-semibold">Lasts</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="p-3 border border-gray-200"><code>cookie-consent</code> (cookie and local storage)</td>
+                    <td className="p-3 border border-gray-200">This site</td>
+                    <td className="p-3 border border-gray-200">Remembers your privacy choice (necessary)</td>
+                    <td className="p-3 border border-gray-200">1 year</td>
+                  </tr>
+                  <tr className="bg-gray-50">
+                    <td className="p-3 border border-gray-200"><code>_ga</code>, <code>_ga_*</code></td>
+                    <td className="p-3 border border-gray-200">Google Analytics</td>
+                    <td className="p-3 border border-gray-200">Distinguishes visitors and sessions</td>
+                    <td className="p-3 border border-gray-200">Up to 2 years</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 border border-gray-200"><code>_clck</code>, <code>_clsk</code>, <code>CLID</code>, <code>MUID</code></td>
+                    <td className="p-3 border border-gray-200">Microsoft Clarity</td>
+                    <td className="p-3 border border-gray-200">Links pages viewed in one session for replays and heatmaps</td>
+                    <td className="p-3 border border-gray-200">1 day to 1 year</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section>
             <h2 className="text-xl font-bold text-gray-900">4. Managing Your Preferences</h2>
             <p className="text-gray-700">
-              You can update your cookie preferences at any time using the &quot;Cookie
-              Preferences&quot; link in the footer. You can also clear your browser&apos;s local
-              storage and cookies to reset your preferences.
+              Change your choice at any time:{' '}
+              <CookiePreferencesButton className="text-blue-600 hover:underline" />. You can also
+              clear your browser&apos;s local storage and cookies to reset it.
             </p>
           </section>
 

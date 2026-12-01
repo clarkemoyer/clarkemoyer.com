@@ -35,18 +35,45 @@ test.describe('Cookie Consent Banner', () => {
     await expect(banner).not.toBeVisible()
   })
 
-  test('footer Cookie Preferences is hidden until consent is stored', async ({ page }) => {
+  test('footer Your Privacy Choices link is always available and opens preferences', async ({ page }) => {
     const banner = page.locator('[role="region"][aria-label="Cookie consent notice"]')
     if (await banner.count() === 0) { test.skip(); return }
 
-    const footerPreferences = page.locator('footer').getByRole('button', { name: 'Cookie Preferences' })
-    await expect(footerPreferences).toHaveCount(0)
+    const footerChoices = page.locator('footer').getByRole('button', { name: 'Your Privacy Choices' })
+    await expect(footerChoices).toBeVisible()
 
     await page.getByRole('button', { name: 'Accept All' }).click()
-    await expect(footerPreferences).toBeVisible()
-
-    await footerPreferences.click()
+    await footerChoices.click()
     await expect(page.locator('[role="dialog"][aria-modal="true"]')).toBeVisible()
+  })
+
+  test('US time zone: GA4 consent granted by default, Clarity not', async ({ browser }) => {
+    const context = await browser.newContext({ timezoneId: 'America/New_York' })
+    const page = await context.newPage()
+    await page.goto('/')
+    const evt = await page.waitForFunction(() =>
+      (window.dataLayer as Array<Record<string, unknown>> | undefined)?.find(
+        (e) => e && e.event === 'consent_update'
+      )
+    )
+    expect(await evt.jsonValue()).toMatchObject({
+      analytics_consent: 'granted',
+      analytics_consent_explicit: 'denied',
+    })
+    await context.close()
+  })
+
+  test('EU time zone: analytics denied until Accept', async ({ browser }) => {
+    const context = await browser.newContext({ timezoneId: 'Europe/Berlin' })
+    const page = await context.newPage()
+    await page.goto('/')
+    const evt = await page.waitForFunction(() =>
+      (window.dataLayer as Array<Record<string, unknown>> | undefined)?.find(
+        (e) => e && e.event === 'consent_update'
+      )
+    )
+    expect(await evt.jsonValue()).toMatchObject({ analytics_consent: 'denied' })
+    await context.close()
   })
 
   test('Customize opens modal', async ({ page }) => {

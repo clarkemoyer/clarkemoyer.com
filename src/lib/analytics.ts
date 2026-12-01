@@ -1,10 +1,13 @@
 /**
  * Conversion tracking for clarkemoyer.com.
  *
- * Events are pushed to the GTM dataLayer only after the visitor has granted
- * analytics consent through the cookie banner. GTM forwards them to GA4
+ * Events are pushed to the GTM dataLayer only when analytics consent applies:
+ * an explicit Accept, or the default outside the EEA/UK/CH for visitors who
+ * have not opted out (see src/lib/consent.ts). GTM forwards them to GA4
  * (see docs/ANALYTICS_EVENTS.md for the GTM and GA4 setup).
  */
+
+import { effectiveAnalyticsConsent } from './consent'
 
 export type TrackedEventName =
   | 'walk_and_talk_booking_click'
@@ -137,33 +140,13 @@ export function classifyLink(
   return null
 }
 
-/** True only when the visitor has saved consent with analytics enabled. */
+/**
+ * True when GA4 may run: the visitor allowed analytics, or has not chosen yet
+ * and is outside the opt-in regions without a Global Privacy Control signal.
+ * See `src/lib/consent.ts`.
+ */
 export function hasAnalyticsConsent(): boolean {
-  // Returns null for missing or unreadable values so the cookie fallback runs,
-  // matching how the cookie banner reads stored consent.
-  const parse = (raw: string | null | undefined): boolean | null => {
-    if (!raw) return null
-    try {
-      const v = JSON.parse(raw)
-      if (typeof v !== 'object' || v === null || typeof v.analytics !== 'boolean') return null
-      return v.analytics
-    } catch {
-      return null
-    }
-  }
-  try {
-    const fromStorage = parse(localStorage.getItem('cookie-consent'))
-    if (fromStorage !== null) return fromStorage
-  } catch {
-    /* storage blocked */
-  }
-  try {
-    const match = document.cookie.match(/(?:^|;\s*)cookie-consent=([^;]+)/)
-    if (match) return parse(decodeURIComponent(match[1])) === true
-  } catch {
-    /* ignore */
-  }
-  return false
+  return effectiveAnalyticsConsent()
 }
 
 /** Push an event to the dataLayer, but only with analytics consent. */

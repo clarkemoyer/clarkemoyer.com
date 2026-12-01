@@ -17,8 +17,22 @@ const localStorageMock = (() => {
 
 Object.defineProperty(window, 'localStorage', { value: localStorageMock })
 
+const realDateTimeFormat = Intl.DateTimeFormat
+function setTimeZone(timeZone: string) {
+  jest.spyOn(Intl, 'DateTimeFormat').mockImplementation(
+    () => ({ resolvedOptions: () => ({ timeZone }) }) as unknown as Intl.DateTimeFormat
+  )
+}
+
+afterEach(() => {
+  jest.restoreAllMocks()
+  Intl.DateTimeFormat = realDateTimeFormat
+})
+
 // Clear document.cookie before each test to avoid cross-test contamination
 beforeEach(() => {
+  setTimeZone('Europe/Paris')
+  window.dataLayer = []
   localStorageMock.clear()
   document.cookie.split(';').forEach(c => {
     document.cookie = c.trim().split('=')[0] + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/'
@@ -49,6 +63,21 @@ describe('CookieConsent', () => {
     await waitFor(() => expect(screen.getByText('Decline All')).toBeInTheDocument(), { timeout: 2000 })
     fireEvent.click(screen.getByText('Decline All'))
     await waitFor(() => expect(screen.queryByText(/we value your privacy/i)).not.toBeInTheDocument())
+  })
+
+  it('starts with analytics off in an opt-in region', async () => {
+    render(<CookieConsent />)
+    await waitFor(() => expect(screen.queryByText(/we value your privacy/i)).toBeInTheDocument())
+    const evt = (window.dataLayer as Array<Record<string, unknown>>).find((e) => e.event === 'consent_update')
+    expect(evt).toMatchObject({ analytics_consent: 'denied' })
+  })
+
+  it('starts with GA4 on (Clarity off) and shows an opt-out notice in the US', async () => {
+    setTimeZone('America/New_York')
+    render(<CookieConsent />)
+    await waitFor(() => expect(screen.getByText(/decline all opts you out/i)).toBeInTheDocument())
+    const evt = (window.dataLayer as Array<Record<string, unknown>>).find((e) => e.event === 'consent_update')
+    expect(evt).toMatchObject({ analytics_consent: 'granted', analytics_consent_explicit: 'denied' })
   })
 
   it('has links to privacy policy and cookie policy', async () => {

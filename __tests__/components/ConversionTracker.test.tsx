@@ -15,7 +15,22 @@ function setConsent(analytics: boolean | null) {
     )
 }
 
+const realDateTimeFormat = Intl.DateTimeFormat
+function setTimeZone(timeZone: string) {
+  jest.spyOn(Intl, 'DateTimeFormat').mockImplementation(
+    () => ({ resolvedOptions: () => ({ timeZone }) }) as unknown as Intl.DateTimeFormat
+  )
+}
+
+afterEach(() => {
+  jest.restoreAllMocks()
+  Intl.DateTimeFormat = realDateTimeFormat
+  delete (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
+})
+
 beforeEach(() => {
+  // Default to an opt-in region so "no stored choice" means no tracking.
+  setTimeZone('Europe/Berlin')
   localStorage.clear()
   document.cookie = 'cookie-consent=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/'
   window.dataLayer = []
@@ -96,10 +111,29 @@ describe('classifyLink', () => {
 describe('trackEvent consent gate', () => {
   const evt = { event: 'affiliate_click' as const, params: { link_url: 'x' } }
 
-  it('does nothing without stored consent', () => {
+  it('does nothing without a stored choice in an opt-in region', () => {
     setConsent(null)
     expect(trackEvent(evt)).toBe(false)
     expect(window.dataLayer).toEqual([])
+  })
+
+  it('pushes by default without a stored choice outside opt-in regions', () => {
+    setTimeZone('America/New_York')
+    setConsent(null)
+    expect(trackEvent(evt)).toBe(true)
+  })
+
+  it('treats Global Privacy Control as an opt-out by default', () => {
+    setTimeZone('America/Los_Angeles')
+    Object.defineProperty(navigator, 'globalPrivacyControl', { value: true, configurable: true })
+    setConsent(null)
+    expect(trackEvent(evt)).toBe(false)
+  })
+
+  it('respects a stored decline outside opt-in regions', () => {
+    setTimeZone('America/Chicago')
+    setConsent(false)
+    expect(trackEvent(evt)).toBe(false)
   })
 
   it('does nothing when analytics was declined', () => {
