@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SMS_HREF, TEXT_NUMBER_DISPLAY } from '@/lib/contact'
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 
 export const metadata: Metadata = {
@@ -77,14 +78,12 @@ export default function ContactPage() {
             </div>
             <div className="flex-1">
               <h2 className="text-2xl font-bold text-gray-900 mb-2">Send a Text</h2>
-              <p className="text-gray-700 mb-4">
-                Need a quick note first? Send Clarke a text.
-              </p>
+              <p className="text-gray-700 mb-4">Need a quick note first? Send Clarke a text.</p>
               <a
-                href="sms:5202228104"
+                href={SMS_HREF}
                 className="inline-block border border-gray-900 text-gray-900 font-bold px-8 py-3 rounded-full hover:bg-gray-900 hover:text-white transition-colors text-lg"
               >
-                Text (520) 222-8104 →
+                Text {TEXT_NUMBER_DISPLAY} →
               </a>
             </div>
           </div>

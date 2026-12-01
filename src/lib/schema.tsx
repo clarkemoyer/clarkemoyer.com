@@ -32,7 +32,7 @@ export function walkAndTalkServiceSchema() {
     '@type': 'Service',
     name: 'Walk and Talk Consulting',
     description:
-      'Premium technology consulting with Clarke Moyer. No laptops, no slides — a focused conversation on a walk with an AI-generated summary delivered within 24 hours.',
+      'Technology consulting with Clarke Moyer as a phone call on a walk. No laptops, no slides. Four one-hour sessions, starting with one hour.',
     url: `${SITE_URL}/walk-and-talk/`,
     provider: {
       '@type': 'Person',
@@ -44,19 +44,12 @@ export function walkAndTalkServiceSchema() {
     offers: [
       {
         '@type': 'Offer',
-        name: '45-Minute Walk and Talk',
-        price: '562.50',
+        name: 'Walk and Talk: four hours',
+        price: '3000.00',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        description: 'Available Monday–Friday, 1:30–2:30 PM EST',
-      },
-      {
-        '@type': 'Offer',
-        name: '1-Hour Walk and Talk',
-        price: '750.00',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        description: 'Available Monday–Friday, 5:30–7:00 PM EST',
+        description:
+          'Four one-hour sessions. The first hour ($750) is booked up front; the $2,250 balance is due before the second session.',
       },
     ],
   }

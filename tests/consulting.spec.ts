@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test'
 
 /**
  * Walk and Talk consulting page tests.
- * Validates pricing, availability windows, booking URLs, and linked orgs.
+ * Validates the text-first call to action, pricing, availability windows,
+ * booking URL and linked orgs.
  */
 
 test.describe('Walk and Talk consulting page', () => {
@@ -15,8 +16,18 @@ test.describe('Walk and Talk consulting page', () => {
     await expect(h1).toContainText('Walk and Talk')
   })
 
-  test('has "$562.50" (45-min price) in content', async ({ page }) => {
-    await expect(page.locator('body')).toContainText('$562.50')
+  test('primary call to action texts Clarke', async ({ page }) => {
+    const cta = page.locator('a[href^="sms:"]', { hasText: 'Text Clarke Moyer' }).first()
+    await expect(cta).toBeVisible()
+    await expect(cta).toHaveAttribute('href', /^sms:\+1\d{10}$/)
+  })
+
+  test('links to the SMS terms', async ({ page }) => {
+    await expect(page.locator('a[href^="/sms-terms"]').first()).toBeVisible()
+  })
+
+  test('makes no 24-hour summary promise', async ({ page }) => {
+    await expect(page.locator('body')).not.toContainText('24 hours')
   })
 
   test('has "$750" (1-hour price) in content', async ({ page }) => {
@@ -32,15 +43,15 @@ test.describe('Walk and Talk consulting page', () => {
     await expect(link).toBeVisible()
   })
 
-  test('has link to technologyadoptionbarriers.org', async ({ page }) => {
-    const link = page.locator('a[href*="technologyadoptionbarriers.org"]').first()
+  test('has link to the TABS page', async ({ page }) => {
+    const link = page.locator('a[href^="/tabs"]').first()
     await expect(link).toBeVisible()
   })
 
-  test('has at least 2 outlook.office.com booking links', async ({ page }) => {
+  test('keeps an online booking link for the first hour', async ({ page }) => {
     const bookingLinks = page.locator('a[href*="outlook.office.com"]')
     const count = await bookingLinks.count()
-    expect(count, 'Expected at least 2 booking links').toBeGreaterThanOrEqual(2)
+    expect(count, 'Expected a booking link').toBeGreaterThanOrEqual(1)
   })
 
   test('has "1:30" availability window', async ({ page }) => {
