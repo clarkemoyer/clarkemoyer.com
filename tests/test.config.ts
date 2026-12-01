@@ -47,6 +47,8 @@ export const testConfig = {
     '/cooking/',
     '/books/',
     '/comptia-ce/',
+    '/tabs/',
+    '/family/',
     '/affiliate-disclosure/',
     '/privacy-policy/',
     '/cookie-policy/',

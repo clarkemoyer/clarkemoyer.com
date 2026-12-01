@@ -88,7 +88,7 @@ export default function SmealDBAPage() {
               and technical factors that prevent successful technology implementation.
             </p>
             <p className="text-purple-800 leading-relaxed mb-4">
-              He runs the <strong>TABS (Technology Adoption Barriers Study)</strong> research platform as part of this work:
+              He runs the <strong>TABS (Technology Adoption Barriers Survey)</strong> research platform as part of this work:
             </p>
             <a
               href="https://technologyadoptionbarriers.org"

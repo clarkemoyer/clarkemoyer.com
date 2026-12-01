@@ -2,65 +2,12 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-
-type NavChild = { id: string; href: string; label: string }
-type NavLink = { id: string; href: string | null; label: string; children?: NavChild[] }
-
-const navLinks: NavLink[] = [
-  { id: 'home', href: '/', label: 'HOME' },
-  {
-    id: 'about',
-    href: null,
-    label: 'ABOUT',
-    children: [
-      { id: 'about-who-i-am', href: '/who-i-am', label: 'WHO I AM' },
-      { id: 'about-resume', href: '/resume', label: 'RESUME' },
-      { id: 'about-education', href: '/education', label: 'EDUCATION' },
-      { id: 'about-ppm', href: '/personal-project-manager', label: 'PERSONAL PROJECT MANAGER' },
-    ],
-  },
-  {
-    id: 'consulting',
-    href: null,
-    label: 'CONSULTING',
-    children: [
-      { id: 'consulting-walk-and-talk', href: '/walk-and-talk', label: 'WALK AND TALK' },
-      {
-        id: 'consulting-certification-guides',
-        href: '/certification',
-        label: 'CERTIFICATION GUIDES',
-      },
-      {
-        id: 'consulting-professional-development',
-        href: '/professional-development',
-        label: 'PROFESSIONAL DEVELOPMENT',
-      },
-      {
-        id: 'consulting-conferences',
-        href: '/industry-conferences',
-        label: 'INDUSTRY CONFERENCES',
-      },
-    ],
-  },
-  {
-    id: 'fun',
-    href: '/fun',
-    label: 'FUN',
-    children: [
-      { id: 'fun-cooking', href: '/cooking', label: 'COOKING' },
-      { id: 'fun-quotes', href: '/quotes', label: 'QUOTES' },
-      { id: 'fun-books', href: '/books', label: 'BOOKS & READING' },
-    ],
-  },
-  { id: 'wgu-referral', href: '/wgu-referral', label: 'WGU REFERRAL PROGRAM' },
-  { id: 'psu-arl-referral', href: '/psu-arl-referral', label: 'PSU-ARL REFERRAL PROGRAM' },
-  { id: 'charity', href: '/charity', label: 'FREE FOR CHARITY' },
-  { id: 'contact', href: '/contact/', label: 'CONTACT' },
-]
+import { groupChildren, navLinks } from '@/lib/navigation'
 
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null)
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[999]">
@@ -92,7 +39,9 @@ export default function Navigation() {
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                   />
                 </svg>
-                <span className="ml-2 hidden text-sm font-medium tracking-wider sm:inline">SEARCH</span>
+                <span className="ml-2 hidden text-sm font-medium tracking-wider sm:inline">
+                  SEARCH
+                </span>
               </a>
             </div>
 
@@ -111,6 +60,7 @@ export default function Navigation() {
                 className="text-white hover:text-gray-300 transition-colors flex items-center"
                 aria-label="Toggle menu"
                 aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
                 onClick={() => setMenuOpen(!menuOpen)}
               >
                 {menuOpen ? (
@@ -132,44 +82,87 @@ export default function Navigation() {
                     />
                   </svg>
                 )}
-                <span className="ml-2 hidden text-sm font-medium tracking-wider sm:inline">MENU</span>
+                <span className="ml-2 hidden text-sm font-medium tracking-wider sm:inline">
+                  MENU
+                </span>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Menu: featured Walk and Talk button, then one collapsible section per branch */}
       {menuOpen && (
-        <div className="lg:hidden bg-black/90 backdrop-blur-sm border-t border-white/20">
-          <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col space-y-1">
-            {navLinks.map((link) => (
-              <React.Fragment key={link.id}>
-                {link.href ? (
+        <div
+          id="mobile-menu"
+          className="lg:hidden max-h-[calc(100vh-4rem)] overflow-y-auto bg-black/90 backdrop-blur-sm border-t border-white/20"
+        >
+          <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col">
+            {navLinks.map((link) => {
+              if (link.featured && link.href) {
+                return (
                   <Link
+                    key={link.id}
                     href={link.href}
-                    className="text-white hover:text-gray-300 text-sm font-semibold tracking-wider transition-colors py-2 border-b border-white/10"
+                    className="mb-3 rounded bg-amber-300 px-4 py-3 text-center text-sm font-bold tracking-wider text-gray-900 hover:bg-amber-200 transition-colors"
                     onClick={() => setMenuOpen(false)}
                   >
-                    {link.label}
+                    BOOK {link.label}
                   </Link>
-                ) : (
-                  <span className="text-white text-sm font-semibold tracking-wider py-2 border-b border-white/10 cursor-default">
-                    {link.label}
-                  </span>
-                )}
-                {link.children?.map((child) => (
-                  <Link
-                    key={child.id}
-                    href={child.href}
-                    className="text-gray-300 hover:text-white text-xs font-medium tracking-wider transition-colors py-1 pl-4 border-b border-white/5"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    — {child.label}
-                  </Link>
-                ))}
-              </React.Fragment>
-            ))}
+                )
+              }
+              if (link.children) {
+                const expanded = openMobileSection === link.id
+                const panelId = `mobile-section-${link.id}`
+                return (
+                  <div key={link.id} className="border-b border-white/10">
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between py-3 text-left text-sm font-semibold tracking-wider text-white bg-transparent border-0 cursor-pointer"
+                      aria-expanded={expanded}
+                      aria-controls={panelId}
+                      onClick={() => setOpenMobileSection(expanded ? null : link.id)}
+                    >
+                      {link.label}
+                      <span aria-hidden="true" className="text-lg leading-none text-gray-400">
+                        {expanded ? '\u2212' : '+'}
+                      </span>
+                    </button>
+                    <div id={panelId} hidden={!expanded} className="pb-2">
+                      {groupChildren(link.children).map(({ group, items }) => (
+                        <div key={group ?? 'all'}>
+                          {group && (
+                            <p className="pt-2 pb-1 pl-4 text-[11px] font-bold tracking-widest text-amber-300">
+                              {group}
+                            </p>
+                          )}
+                          {items.map((child) => (
+                            <Link
+                              key={child.id}
+                              href={child.href}
+                              className="block py-2 pl-4 text-xs font-medium tracking-wider text-gray-300 hover:text-white transition-colors"
+                              onClick={() => setMenuOpen(false)}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )
+              }
+              return (
+                <Link
+                  key={link.id}
+                  href={link.href ?? '/'}
+                  className="py-3 border-b border-white/10 text-sm font-semibold tracking-wider text-white hover:text-gray-300 transition-colors"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </div>
         </div>
       )}
@@ -221,39 +214,43 @@ export default function Navigation() {
                       />
                     </svg>
                   </button>
-                  <ul
-                    className={`absolute top-full left-0 mt-0 bg-black/95 backdrop-blur-sm border border-white/30 rounded-b min-w-[140px] z-[1000] list-none m-0 p-0 shadow-2xl transition-opacity ${openDropdown === link.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+                  <div
+                    className={`absolute top-full left-0 mt-0 bg-black/95 backdrop-blur-sm border border-white/30 rounded-b min-w-[140px] z-[1000] shadow-2xl transition-opacity ${link.children.some((c) => c.group) ? 'grid w-max grid-cols-[max-content_max-content] gap-x-2 py-2' : ''} ${openDropdown === link.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
                     style={{ zIndex: 1000 }}
                   >
-                    {link.href && openDropdown === link.id && (
-                      <li key={`${link.id}-self`}>
-                        <Link
-                          href={link.href}
-                          tabIndex={openDropdown === link.id ? 0 : -1}
-                          className="block px-4 py-2 text-white hover:bg-white/10 text-sm font-medium tracking-wider transition-colors whitespace-nowrap"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    )}
-                    {link.children.map((child) => (
-                      <li key={child.id}>
-                        <Link
-                          href={child.href}
-                          tabIndex={openDropdown === link.id ? 0 : -1}
-                          className="block px-4 py-2 text-white hover:bg-white/10 text-sm font-medium tracking-wider transition-colors whitespace-nowrap"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
+                    {groupChildren(link.children).map(({ group, items }) => (
+                      <div key={group ?? 'all'}>
+                        {group && (
+                          <p className="px-4 pt-2 pb-1 text-xs font-bold tracking-widest text-amber-300">
+                            {group}
+                          </p>
+                        )}
+                        <ul className="list-none m-0 p-0">
+                          {items.map((child) => (
+                            <li key={child.id}>
+                              <Link
+                                href={child.href}
+                                tabIndex={openDropdown === link.id ? 0 : -1}
+                                className="block px-4 py-2 text-white hover:bg-white/10 text-sm font-medium tracking-wider transition-colors whitespace-nowrap"
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ) : link.href ? (
                 <Link
                   key={link.id}
                   href={link.href}
-                  className="text-white hover:text-gray-300 text-sm font-semibold tracking-wider transition-colors"
+                  className={
+                    link.featured
+                      ? 'rounded bg-amber-300 px-3 py-1 text-sm font-bold tracking-wider text-gray-900 hover:bg-amber-200 transition-colors'
+                      : 'text-white hover:text-gray-300 text-sm font-semibold tracking-wider transition-colors'
+                  }
                 >
                   {link.label}
                 </Link>
@@ -275,10 +272,10 @@ export default function Navigation() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-center items-center h-10">
             <Link
-              href="/clarke-moyer-cissp-certification-passing-guide"
+              href="/walk-and-talk/"
               className="text-white hover:text-gray-300 text-xs font-medium tracking-widest transition-colors"
             >
-              CLARKE MOYER CISSP CERTIFICATION PASSING GUIDE
+              WALK AND TALK CONSULTING: FOUR FOCUSED HOURS WITH CLARKE. SEE HOW IT WORKS &rarr;
             </Link>
           </div>
         </div>
