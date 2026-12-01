@@ -58,7 +58,10 @@ test.describe('Education section', () => {
     for (const path of pages) {
       await page.goto(path)
       // Each sub-page has a breadcrumb link pointing back to /education/
-      const educationLink = page.getByRole('link', { name: /Education/i }).first()
+      const educationLink = page
+        .locator('#main-content')
+        .getByRole('link', { name: /Education/i })
+        .first()
       await expect(educationLink, `${path} should have breadcrumb link to Education`).toBeVisible()
     }
   })
@@ -66,7 +69,7 @@ test.describe('Education section', () => {
   test('education hub card links navigate to correct sub-pages', async ({ page }) => {
     await page.goto('/education/')
     // Find the WGU link by navigating to /education/wgu/ directly
-    const wguLink = page.locator('a[href*="/education/wgu"]').first()
+    const wguLink = page.locator('#main-content a[href*="/education/wgu"]').first()
     await expect(wguLink).toBeVisible()
     await wguLink.click()
     await expect(page).toHaveURL(/\/education\/wgu/)
