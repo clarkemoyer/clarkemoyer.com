@@ -5,7 +5,8 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline'
 
 export const metadata: Metadata = {
   title: 'Clarke Moyer Projects',
-  description: 'Homepage of all Clarke Moyer Activities',
+  description:
+    'Clarke Moyer: certification passing guides, education and career history, and Walk and Talk sessions for IT program leadership advice.',
   alternates: {
     canonical: '/',
   },

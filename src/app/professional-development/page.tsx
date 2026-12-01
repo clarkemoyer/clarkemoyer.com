@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/professional-development/' },
   title: 'Professional Development',
   description:
     'Clarke Moyer\'s complete record of professional development — industry conferences, academic residencies, professional chapter meetings, and technical training events spanning 2015–2026.',

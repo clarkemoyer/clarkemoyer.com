@@ -8,6 +8,7 @@ const description =
   'CompTIA Project+ moved from Good for Life to Continuing Education on October 1, 2025. How Project+ CE works, and how to manage CEUs, fees and renewal stacking across A+, Network+, Security+ and the rest of the CompTIA family.'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/comptia-ce/' },
   title: 'Project+ CE Requirements and Managing CompTIA Continuing Education',
   description,
   openGraph: {

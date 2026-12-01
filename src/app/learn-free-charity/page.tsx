@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/learn-free-charity/' },
   title: 'Learn More About Free For Charity',
   description: 'Free For Charity reduces costs and increases revenues for nonprofits — putting that money back into their charitable mission.',
   openGraph: {

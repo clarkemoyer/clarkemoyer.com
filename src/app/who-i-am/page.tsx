@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/who-i-am/' },
   title: 'Who I Am',
   description:
     'Learn about Clarke Moyer — husband, father, DoD contractor, Army veteran, education supporter, and charity founder.',

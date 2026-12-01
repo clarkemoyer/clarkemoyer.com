@@ -5,6 +5,7 @@ import Link from 'next/link'
 import ConsultCta from '@/components/ConsultCta'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/wgu-referral/' },
   title: 'WGU Referral Program',
   description:
     'Absolutely free, alumni referral program for Western Governors University. Start your degree today.',

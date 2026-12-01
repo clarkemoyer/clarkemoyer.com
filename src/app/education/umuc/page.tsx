@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/education/umuc/' },
   title: 'UMUC — Graduate Certificate in Project Management | Clarke Moyer',
   description: 'Clarke Moyer earned a Graduate Certificate in Project Management from the University of Maryland University College (UMUC/UMGC) in 2012.',
   openGraph: {

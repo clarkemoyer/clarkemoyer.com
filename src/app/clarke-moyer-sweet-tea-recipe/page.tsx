@@ -4,6 +4,7 @@ import { amznUrl } from '@/lib/amazon';
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/clarke-moyer-sweet-tea-recipe/' },
   title: "Clarke Moyer's Sweet Tea Recipe",
   description: "Clarke Moyer's Sweet Tea Recipe — scaled for a 2.5 gallon fridge dispenser. Strong, sweet, and Southern.",
   openGraph: {

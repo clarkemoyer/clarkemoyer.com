@@ -4,6 +4,7 @@ import { amznUrl } from '@/lib/amazon';
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/clarke-moyer-world-famous-apple-crisp-recipe/' },
   title: "Clarke Moyer's World Famous Apple Crisp Recipe",
   description: "Clarke Moyer's World Famous Apple Crisp Recipe — a family favorite with Granny Smith and Golden Delicious apples.",
   openGraph: {

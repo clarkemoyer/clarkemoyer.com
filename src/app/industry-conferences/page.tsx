@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/industry-conferences/' },
   title: 'Industry Conferences',
   description:
     'Industry conferences Clarke Moyer has attended — VMworld, KubeCon + CloudNativeCon, and others. Clarke is a strong advocate for in-person industry conferences as a learning and certification accelerator.',

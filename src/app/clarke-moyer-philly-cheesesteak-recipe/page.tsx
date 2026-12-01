@@ -4,6 +4,7 @@ import { amznUrl } from '@/lib/amazon';
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/clarke-moyer-philly-cheesesteak-recipe/' },
   title: "Clarke Moyer's Philly Cheesesteak Recipe",
   description: "Clarke Moyer's Philly Cheesesteak Recipe — thinly shaved ribeye, caramelized onions, peppers, and Whiz on an Amoroso roll.",
   openGraph: {

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import ConsultCta from '@/components/ConsultCta'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/personal-project-manager/' },
   title: 'Personal Project Manager (Legacy Offer)',
   description:
     'Clarke Moyer no longer offers the Personal Project Manager service. Book a Walk and Talk instead, and ask for a referral to a premier project manager if you need full-time support.',

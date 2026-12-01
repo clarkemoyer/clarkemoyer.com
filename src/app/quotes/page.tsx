@@ -3,6 +3,7 @@ import { YoutubeEmbed } from './YoutubeEmbed';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/quotes/' },
   title: 'Famous Business Quotes',
   description: 'Popular song lyrics reframed as business philosophy and technology adoption insights.',
   openGraph: {

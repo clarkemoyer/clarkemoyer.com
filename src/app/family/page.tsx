@@ -4,6 +4,7 @@ import { getContentFile } from '@/lib/content';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/family/' },
   title: 'Family',
   description: 'Clarke Moyer family life, personal journey, and values.',
   openGraph: {
