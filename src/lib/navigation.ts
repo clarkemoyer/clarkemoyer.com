@@ -1,6 +1,7 @@
 // Site menu: one branch per part of Clarke's work. Shared by the header
 // navigation and the homepage footer so the two never drift apart.
-export type NavChild = { id: string; href: string; label: string }
+// `group` splits a dropdown into labelled columns (used by Education).
+export type NavChild = { id: string; href: string; label: string; group?: string }
 export type NavLink = {
   id: string
   label: string
@@ -14,34 +15,55 @@ export type NavLink = {
 export const navLinks: NavLink[] = [
   { id: 'walk-and-talk', href: '/walk-and-talk/', label: 'WALK AND TALK', featured: true },
   {
-    id: 'certifications',
-    label: 'CERTIFICATIONS',
+    id: 'education',
+    label: 'EDUCATION',
     children: [
-      { id: 'cert-guides', href: '/certification/', label: 'ALL PASSING GUIDES' },
+      {
+        id: 'cert-guides',
+        href: '/certification/',
+        label: 'ALL PASSING GUIDES',
+        group: 'CERTIFICATIONS',
+      },
       {
         id: 'cert-cissp',
         href: '/clarke-moyer-cissp-certification-passing-guide/',
         label: 'CISSP PASSING GUIDE',
+        group: 'CERTIFICATIONS',
       },
-      { id: 'cert-comptia-ce', href: '/comptia-ce/', label: 'COMPTIA CONTINUING EDUCATION' },
+      {
+        id: 'cert-comptia-ce',
+        href: '/comptia-ce/',
+        label: 'COMPTIA CONTINUING EDUCATION',
+        group: 'CERTIFICATIONS',
+      },
       {
         id: 'cert-professional-development',
         href: '/professional-development/',
         label: 'PROFESSIONAL DEVELOPMENT',
+        group: 'CERTIFICATIONS',
       },
-      { id: 'cert-conferences', href: '/industry-conferences/', label: 'INDUSTRY CONFERENCES' },
-    ],
-  },
-  {
-    id: 'education',
-    label: 'EDUCATION',
-    children: [
-      { id: 'edu-overview', href: '/education/', label: 'EDUCATION OVERVIEW' },
-      { id: 'edu-smeal', href: '/education/smeal-dba/', label: 'PENN STATE SMEAL eDBA' },
-      { id: 'edu-wgu', href: '/education/wgu/', label: 'WGU: BS-IT & MBA' },
-      { id: 'edu-umuc', href: '/education/umuc/', label: 'UMUC' },
-      { id: 'edu-cochise', href: '/education/cochise-college/', label: 'COCHISE COLLEGE' },
-      { id: 'edu-wgu-referral', href: '/wgu-referral/', label: 'WGU REFERRAL' },
+      {
+        id: 'cert-conferences',
+        href: '/industry-conferences/',
+        label: 'INDUSTRY CONFERENCES',
+        group: 'CERTIFICATIONS',
+      },
+      { id: 'edu-overview', href: '/education/', label: 'DEGREES OVERVIEW', group: 'DEGREES' },
+      {
+        id: 'edu-smeal',
+        href: '/education/smeal-dba/',
+        label: 'PENN STATE SMEAL eDBA',
+        group: 'DEGREES',
+      },
+      { id: 'edu-wgu', href: '/education/wgu/', label: 'WGU: BS-IT & MBA', group: 'DEGREES' },
+      { id: 'edu-umuc', href: '/education/umuc/', label: 'UMUC', group: 'DEGREES' },
+      {
+        id: 'edu-cochise',
+        href: '/education/cochise-college/',
+        label: 'COCHISE COLLEGE',
+        group: 'DEGREES',
+      },
+      { id: 'edu-wgu-referral', href: '/wgu-referral/', label: 'WGU REFERRAL', group: 'DEGREES' },
     ],
   },
   { id: 'tabs', href: '/tabs/', label: 'TABS' },
@@ -79,3 +101,14 @@ export const navLinks: NavLink[] = [
   },
   { id: 'contact', href: '/contact/', label: 'CONTACT' },
 ]
+
+// Split a branch's children into consecutive groups, keeping their order.
+export function groupChildren(children: NavChild[]): { group?: string; items: NavChild[] }[] {
+  const groups: { group?: string; items: NavChild[] }[] = []
+  for (const child of children) {
+    const last = groups[groups.length - 1]
+    if (last && last.group === child.group) last.items.push(child)
+    else groups.push({ group: child.group, items: [child] })
+  }
+  return groups
+}

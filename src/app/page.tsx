@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import CookiePreferencesButton from '@/components/cookie-preferences-button'
-import { navLinks } from '@/lib/navigation'
+import { groupChildren, navLinks } from '@/lib/navigation'
 import Image from 'next/image'
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
 
@@ -359,12 +359,18 @@ export default async function Home() {
                 </ul>
               </div>
               {navLinks
-                .filter((l) => l.children)
-                .map((l) => (
-                  <div key={l.id}>
-                    <h2 className="mb-2 font-bold tracking-wide text-gray-900">{l.label}</h2>
+                .flatMap((l) =>
+                  groupChildren(l.children ?? []).map((g) => ({
+                    id: `${l.id}-${g.group ?? 'all'}`,
+                    heading: g.group ?? l.label,
+                    items: g.items,
+                  }))
+                )
+                .map((col) => (
+                  <div key={col.id}>
+                    <h2 className="mb-2 font-bold tracking-wide text-gray-900">{col.heading}</h2>
                     <ul className="space-y-1.5">
-                      {l.children!.map((c) => (
+                      {col.items.map((c) => (
                         <li key={c.id}>
                           <Link
                             href={c.href}

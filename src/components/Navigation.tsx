@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { navLinks } from '@/lib/navigation'
+import { groupChildren, navLinks } from '@/lib/navigation'
 
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -129,15 +129,24 @@ export default function Navigation() {
                       </span>
                     </button>
                     <div id={panelId} hidden={!expanded} className="pb-2">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.id}
-                          href={child.href}
-                          className="block py-2 pl-4 text-xs font-medium tracking-wider text-gray-300 hover:text-white transition-colors"
-                          onClick={() => setMenuOpen(false)}
-                        >
-                          {child.label}
-                        </Link>
+                      {groupChildren(link.children).map(({ group, items }) => (
+                        <div key={group ?? 'all'}>
+                          {group && (
+                            <p className="pt-2 pb-1 pl-4 text-[11px] font-bold tracking-widest text-amber-300">
+                              {group}
+                            </p>
+                          )}
+                          {items.map((child) => (
+                            <Link
+                              key={child.id}
+                              href={child.href}
+                              className="block py-2 pl-4 text-xs font-medium tracking-wider text-gray-300 hover:text-white transition-colors"
+                              onClick={() => setMenuOpen(false)}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -205,22 +214,33 @@ export default function Navigation() {
                       />
                     </svg>
                   </button>
-                  <ul
-                    className={`absolute top-full left-0 mt-0 bg-black/95 backdrop-blur-sm border border-white/30 rounded-b min-w-[140px] z-[1000] list-none m-0 p-0 shadow-2xl transition-opacity ${openDropdown === link.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+                  <div
+                    className={`absolute top-full left-0 mt-0 bg-black/95 backdrop-blur-sm border border-white/30 rounded-b min-w-[140px] z-[1000] shadow-2xl transition-opacity ${link.children.some((c) => c.group) ? 'grid grid-cols-2 gap-x-2 py-2' : ''} ${openDropdown === link.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
                     style={{ zIndex: 1000 }}
                   >
-                    {link.children.map((child) => (
-                      <li key={child.id}>
-                        <Link
-                          href={child.href}
-                          tabIndex={openDropdown === link.id ? 0 : -1}
-                          className="block px-4 py-2 text-white hover:bg-white/10 text-sm font-medium tracking-wider transition-colors whitespace-nowrap"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
+                    {groupChildren(link.children).map(({ group, items }) => (
+                      <div key={group ?? 'all'}>
+                        {group && (
+                          <p className="px-4 pt-2 pb-1 text-xs font-bold tracking-widest text-amber-300">
+                            {group}
+                          </p>
+                        )}
+                        <ul className="list-none m-0 p-0">
+                          {items.map((child) => (
+                            <li key={child.id}>
+                              <Link
+                                href={child.href}
+                                tabIndex={openDropdown === link.id ? 0 : -1}
+                                className="block px-4 py-2 text-white hover:bg-white/10 text-sm font-medium tracking-wider transition-colors whitespace-nowrap"
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ) : link.href ? (
                 <Link

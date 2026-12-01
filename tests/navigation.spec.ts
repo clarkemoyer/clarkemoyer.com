@@ -74,18 +74,20 @@ test.describe('Navigation', () => {
     const nav = page.locator('nav')
     const branches: [string, RegExp[]][] = [
       [
-        'CERTIFICATIONS',
+        'EDUCATION',
         [
           /All passing guides/i,
           /CISSP passing guide/i,
           /CompTIA continuing/i,
           /Professional development/i,
           /Industry conferences/i,
+          /Degrees overview/i,
+          /Smeal/i,
+          /WGU: BS-IT/i,
+          /UMUC/i,
+          /Cochise/i,
+          /WGU referral/i,
         ],
-      ],
-      [
-        'EDUCATION',
-        [/Education overview/i, /Smeal/i, /WGU: BS-IT/i, /UMUC/i, /Cochise/i, /WGU referral/i],
       ],
       ['CHARITY', [/^FREE FOR CHARITY$/i, /About Free For Charity/i]],
       ['ABOUT', [/Who I Am/i, /Resume/i, /Family/i, /PSU-ARL employee referral/i]],
@@ -105,6 +107,7 @@ test.describe('Navigation', () => {
     await expect(nav.getByRole('link', { name: /WGU REFERRAL PROGRAM/i })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: /PSU-ARL REFERRAL PROGRAM/i })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: /Personal Project Manager/i })).toHaveCount(0)
+    await expect(nav.getByRole('button', { name: 'CERTIFICATIONS', exact: true })).toHaveCount(0)
   })
 
   test('TABS link opens the TABS page', async ({ page }) => {
@@ -133,6 +136,8 @@ test.describe('Navigation', () => {
     await expect(menu.getByRole('link', { name: /Smeal/i })).toBeHidden()
     await education.click()
     await expect(education).toHaveAttribute('aria-expanded', 'true')
+    await expect(menu.getByText('CERTIFICATIONS', { exact: true })).toBeVisible()
+    await expect(menu.getByText('DEGREES', { exact: true })).toBeVisible()
     await menu.getByRole('link', { name: /Smeal/i }).click()
     await page.waitForURL('**/education/smeal-dba/**', { timeout: 8000 })
     await expect(menu).toHaveCount(0)
