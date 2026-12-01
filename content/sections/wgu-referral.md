@@ -17,7 +17,7 @@ One of the underrated benefits of WGU's IT program is that certification prepara
 **NOTE:** If WGU no longer has direct referral links you have to fill out a form.
 
 **Referrer Information:**
-- **Email:** [contact Clarke](/contact/) for the referrer email address
+- **Email:** cbmwgureferral@gmail.com
 - **First Name:** Clarke
 - **Last Name:** Moyer
 

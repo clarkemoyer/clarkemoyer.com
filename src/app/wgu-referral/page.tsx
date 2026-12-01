@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import CTAButtons from '@/components/CTAButtons'
 import { getContentFile } from '@/lib/content'
 import Link from 'next/link'
+import ConsultCta from '@/components/ConsultCta'
 
 export const metadata: Metadata = {
   title: 'WGU Referral Program',
@@ -40,6 +41,13 @@ export default async function WGUReferralPage() {
           ) : (
             <p className="text-gray-600">Content coming soon...</p>
           )}
+
+          <ConsultCta
+            className="mt-12"
+            heading="Want help planning your WGU path?"
+            body="Book a Walk and Talk with Clarke to map out which WGU degree and certifications fit your career goals."
+            showContact
+          />
 
           <div className="mt-12 pt-8 border-t">
             <h3 className="text-xl font-semibold mb-4">Connect with me</h3>
