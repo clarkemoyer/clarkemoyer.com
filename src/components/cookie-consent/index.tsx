@@ -4,45 +4,20 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 // GA fires via GTM — no direct script import needed
 
-interface CookiePreferences {
-  necessary: boolean
-  analytics: boolean
-  marketing: boolean
-}
+import {
+  type CookiePreferences,
+  defaultAnalyticsConsent,
+  hasGlobalPrivacyControl,
+  isOptInRegion,
+  pushConsentState,
+  readStoredConsent,
+} from '@/lib/consent'
 
 const DEFAULT_PREFS: CookiePreferences = { necessary: true, analytics: false, marketing: false }
 
 // Note: marketing cookies are not currently used on this site.
 // The marketing field is retained in the data model for forward-compatibility
 // but the toggle is hidden from the UI.
-
-/** Read consent from localStorage with cookie fallback */
-function readStoredConsent(): CookiePreferences | null {
-  try {
-    const lsVal = localStorage.getItem('cookie-consent')
-    if (lsVal) {
-      const parsed = JSON.parse(lsVal)
-      if (isValidPrefs(parsed)) return normalize(parsed)
-    }
-  } catch { /* ignore */ }
-  // Fallback: read from cookie
-  try {
-    const match = document.cookie.match(/(?:^|;\s*)cookie-consent=([^;]+)/)
-    if (match) {
-      const parsed = JSON.parse(decodeURIComponent(match[1]))
-      if (isValidPrefs(parsed)) return normalize(parsed)
-    }
-  } catch { /* ignore */ }
-  return null
-}
-
-function isValidPrefs(v: unknown): v is CookiePreferences {
-  return (
-    typeof v === 'object' && v !== null &&
-    typeof (v as CookiePreferences).analytics === 'boolean' &&
-    typeof (v as CookiePreferences).marketing === 'boolean'
-  )
-}
 
 /** Always force necessary=true */
 function normalize(prefs: CookiePreferences): CookiePreferences {
@@ -54,6 +29,8 @@ export default function CookieConsent() {
   const [showPreferences, setShowPreferences] = useState(false)
   const [preferences, setPreferences] = useState<CookiePreferences>(DEFAULT_PREFS)
   const [savedBackup, setSavedBackup] = useState<CookiePreferences>(DEFAULT_PREFS)
+  const [optIn, setOptIn] = useState(true)
+  const [gpc, setGpc] = useState(false)
   const modalRef = useRef<HTMLDivElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
@@ -68,15 +45,8 @@ export default function CookieConsent() {
   }, [])
 
   const applyAnalytics = useCallback((prefs: CookiePreferences) => {
-    // Push consent update to GTM dataLayer — GTM GA4 tag fires based on this
-    if (typeof window !== 'undefined') {
-      window.dataLayer = (window.dataLayer || []) as unknown[]
-      ;(window.dataLayer as unknown[]).push({
-        event: 'consent_update',
-        analytics_consent: prefs.analytics ? 'granted' : 'denied',
-        marketing_consent: prefs.marketing ? 'granted' : 'denied',
-      })
-    }
+    // A saved choice is always explicit, so Clarity follows it too.
+    pushConsentState(prefs.analytics, true)
   }, [])
 
   const handleCancelPreferences = useCallback(() => {
@@ -100,6 +70,14 @@ export default function CookieConsent() {
       persistConsent(stored)
       applyAnalytics(stored)
     } else {
+      // No choice yet: opt-in regions start with analytics off; elsewhere GA4
+      // runs by default unless the browser sends Global Privacy Control.
+      const defaultOn = defaultAnalyticsConsent()
+      setOptIn(isOptInRegion())
+      setGpc(hasGlobalPrivacyControl())
+      setPreferences({ ...DEFAULT_PREFS, analytics: defaultOn })
+      setSavedBackup({ ...DEFAULT_PREFS, analytics: defaultOn })
+      pushConsentState(defaultOn, false)
       setShowBanner(true)
     }
     return () => { delete window.openCookiePreferences }
@@ -194,7 +172,7 @@ export default function CookieConsent() {
                 <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
               </label>
             </div>
-            <p className="text-sm text-gray-600">Helps understand how visitors use the site. Uses Google Analytics 4, loaded via Google Tag Manager.</p>
+            <p className="text-sm text-gray-600">Helps understand how visitors use the site. Uses Google Analytics 4 and Microsoft Clarity (anonymized session recordings), loaded via Google Tag Manager. Turning this off opts you out of both. No data is sold or used for advertising.</p>
           </div>
           {/* Marketing cookies toggle intentionally omitted: no marketing/retargeting tracking is active on this site */}
           <div className="flex flex-col sm:flex-row gap-3 mt-6">
@@ -212,7 +190,13 @@ export default function CookieConsent() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2 sm:gap-4">
           <div className="flex-1">
             <h3 className="text-sm font-bold text-gray-900 mb-1 sm:text-lg sm:mb-2">We Value Your Privacy</h3>
-            <p className="text-xs text-gray-600 mb-1 sm:text-sm sm:mb-3">We use cookies to improve your experience and analyze traffic. Accept all, decline non-essential cookies, or customize your preferences.</p>
+            <p className="text-xs text-gray-600 mb-1 sm:text-sm sm:mb-3">
+              {optIn
+                ? 'We use cookies to improve your experience and analyze traffic. Accept all, decline non-essential cookies, or customize your preferences.'
+                : gpc
+                  ? 'Your browser sent a Global Privacy Control signal, so analytics are off. Accept All turns on Google Analytics and Microsoft Clarity session recordings.'
+                  : 'We use Google Analytics to see which pages help visitors. Decline All opts you out. Accept All also allows Microsoft Clarity session recordings. We never sell your data.'}
+            </p>
             <div className="flex items-center gap-4 text-[11px] text-gray-500 sm:text-xs">
               <Link href="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</Link>
               <Link href="/cookie-policy" className="text-blue-600 hover:underline">Cookie Policy</Link>

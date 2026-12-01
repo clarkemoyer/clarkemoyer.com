@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import CookiePreferencesButton from '@/components/cookie-preferences-button'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Privacy Policy for clarkemoyer.com',
 }
 
-const EFFECTIVE_DATE = 'April 27, 2026'
+const EFFECTIVE_DATE = 'December 1, 2026'
 
 export default function PrivacyPolicy() {
   return (
@@ -85,14 +86,36 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-gray-900">4. Analytics</h2>
             <p className="text-gray-700">
-              With your consent, this site uses Google Analytics 4 (GA4), loaded via Google Tag Manager (GTM).
-              GA4 collects aggregated, anonymized traffic data — pages visited, general location (country/region),
-              device type, and referral source. No personally identifiable information is tracked.
+              This site uses Google Analytics 4 (GA4) and Microsoft Clarity, loaded via Google Tag Manager (GTM).
+              GA4 records which pages are visited, general location (country/region), device type, referral
+              source, and clicks on booking, contact, affiliate and referral links. Clarity records anonymized
+              session replays and heatmaps showing how pages are used, with form inputs masked. Neither is used
+              for advertising, and IP addresses are not stored in GA4.
             </p>
             <p className="text-gray-700 mt-2">
-              Analytics are <strong>only activated if you accept analytics cookies</strong>. If you decline,
-              GTM is notified and GA4 does not fire. You can change your preference at any time via the
-              &quot;Cookie Preferences&quot; link in the site footer.
+              <strong>When analytics run depends on where you are:</strong>
+            </p>
+            <ul className="list-disc pl-6 text-gray-700">
+              <li>
+                <strong>European Economic Area, United Kingdom and Switzerland:</strong> nothing runs until you
+                choose &quot;Accept All&quot; (or turn analytics on under &quot;Customize&quot;).
+              </li>
+              <li>
+                <strong>Everywhere else, including the United States:</strong> GA4 runs by default and you can
+                opt out at any time with &quot;Decline All&quot;. Microsoft Clarity runs only after you choose
+                &quot;Accept All&quot;.
+              </li>
+              <li>
+                <strong>Global Privacy Control:</strong> if your browser sends a GPC signal, it is treated as an
+                opt-out and analytics stay off unless you turn them on.
+              </li>
+            </ul>
+            <p className="text-gray-700 mt-2">
+              Your region is estimated from your browser&apos;s time zone, because this site has no server that
+              looks up your location. If you appear to be in Europe, you get the opt-in version. The site
+              tells Google your choice through Google Consent Mode, with all advertising signals turned off.
+              Change your choice at any time with the &quot;Your Privacy Choices&quot; link below or in the
+              site footer.
             </p>
           </section>
 
@@ -103,8 +126,8 @@ export default function PrivacyPolicy() {
               <a href="/cookie-policy" className="text-blue-600 hover:underline">
                 Cookie Policy
               </a>{' '}
-              for full details. In short: necessary cookies store your consent preference; analytics cookies
-              are only set if you opt in.
+              for full details, including the cookies each service sets. In short: necessary cookies store
+              your choice; analytics cookies follow the rules in section 4.
             </p>
           </section>
 
@@ -149,19 +172,26 @@ export default function PrivacyPolicy() {
                   </tr>
                   <tr>
                     <td className="p-3 border border-gray-200">Google Analytics 4 (via GTM)</td>
-                    <td className="p-3 border border-gray-200">Anonymous site traffic analytics (consent-gated)</td>
+                    <td className="p-3 border border-gray-200">Site traffic and conversion analytics (see section 4)</td>
                     <td className="p-3 border border-gray-200">
                       <a href="https://policies.google.com/privacy" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Google</a>
                     </td>
                   </tr>
                   <tr className="bg-gray-50">
+                    <td className="p-3 border border-gray-200">Microsoft Clarity (via GTM)</td>
+                    <td className="p-3 border border-gray-200">Session replays and heatmaps (only after Accept All)</td>
+                    <td className="p-3 border border-gray-200">
+                      <a href="https://privacy.microsoft.com/privacystatement" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Microsoft</a>
+                    </td>
+                  </tr>
+                  <tr>
                     <td className="p-3 border border-gray-200">Amazon Associates</td>
                     <td className="p-3 border border-gray-200">Affiliate links (disclosed)</td>
                     <td className="p-3 border border-gray-200">
                       <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Amazon</a>
                     </td>
                   </tr>
-                  <tr>
+                  <tr className="bg-gray-50">
                     <td className="p-3 border border-gray-200">Free For Charity</td>
                     <td className="p-3 border border-gray-200">Nonprofit referrals (separate site)</td>
                     <td className="p-3 border border-gray-200">
@@ -174,12 +204,27 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900">8. Your Rights</h2>
+            <h2 className="text-xl font-bold text-gray-900">8. Your Rights and Choices</h2>
             <p className="text-gray-700">
-              You can update your cookie consent at any time using the &quot;Cookie Preferences&quot; link in the
-              site footer. You may also clear your browser storage to remove any stored preferences. For questions
-              about data held by Microsoft (Bookings/Teams) or Google (Analytics), contact those services directly
-              through their respective privacy portals.
+              You can change your analytics choice at any time:{' '}
+              <CookiePreferencesButton className="text-blue-600 hover:underline" />. Clearing your browser
+              storage also removes a saved choice. For data held by Microsoft (Bookings, Teams, Clarity) or
+              Google (Analytics), you can also contact those services through their privacy portals.
+            </p>
+            <p className="text-gray-700 mt-2">
+              <strong>US state privacy rights (including California, Colorado, Connecticut, Virginia and
+              others):</strong> this site does not sell personal information, does not share it for
+              cross-context behavioral advertising, and does not use it for targeted advertising. You can opt
+              out of analytics with the link above or by sending a Global Privacy Control signal, which is
+              honored automatically. To ask what data relates to you, or to request correction or deletion,
+              contact Clarke using the details below. Requests are answered within 45 days, and you will not
+              be treated differently for making one.
+            </p>
+            <p className="text-gray-700 mt-2">
+              <strong>EEA, UK and Switzerland:</strong> analytics run only with your consent, which you can
+              withdraw at any time with the link above. You have the right to access, correct, erase or
+              restrict processing of your data, to object, and to complain to your local data protection
+              authority.
             </p>
           </section>
 

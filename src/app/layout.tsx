@@ -42,6 +42,17 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <SchemaScript schema={personSchema()} />
+        {/* Google Consent Mode v2 defaults. Runs before GTM; the cookie banner
+            (src/lib/consent.ts) sends the visitor's actual state. Ad signals stay
+            denied because the site runs no ads. */}
+        {GTM_ID && (
+          <script
+            id="consent-default"
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});`,
+            }}
+          />
+        )}
         {/* Google Tag Manager — only loaded when GTM_ID is configured */}
         {GTM_ID && (
           <Script id="gtm-head" strategy="afterInteractive">{`
