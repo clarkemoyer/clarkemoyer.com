@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getContentFile } from '@/lib/content'
 import Link from 'next/link'
+import ConsultCta from '@/components/ConsultCta'
 import './psu-arl-referral.css'
 
 export const metadata: Metadata = {
@@ -40,6 +41,13 @@ export default async function PSUARLReferralPage() {
           ) : (
             <p className="text-gray-600">Content coming soon...</p>
           )}
+
+          <ConsultCta
+            className="mt-12"
+            heading="Planning your next career move?"
+            body="Book a Walk and Talk with Clarke to talk through your resume, certifications and next role in defense or cybersecurity work."
+            showContact
+          />
         </div>
       </main>
     </>

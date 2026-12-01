@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
   title: 'Cochise College — AAS Electronics Technology | Clarke Moyer',
@@ -104,6 +105,12 @@ export default function CochiseCollegePage() {
               mid-career: a credential loop that had been open since 2005 quietly closed.
             </p>
           </div>
+          <ConsultCta
+            className="mt-10"
+            heading="Turning military training into a civilian career?"
+            body="Book a Walk and Talk with Clarke to plan how your MOS training, degrees and certifications add up to your next role."
+            showContact
+          />
         </div>
       </section>
     </>
