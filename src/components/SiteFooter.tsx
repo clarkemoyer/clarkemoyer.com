@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import CookiePreferencesButton from '@/components/cookie-preferences-button'
 import { groupChildren, navLinks, type NavChild } from '@/lib/navigation'
+import { SMS_HREF, TEXT_NUMBER_DISPLAY as PHONE_DISPLAY } from '@/lib/contact'
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/clarkemoyer'
-const SMS_HREF = 'sms:+15202228104'
-const PHONE_DISPLAY = '(520) 222-8104'
 
 type FooterColumn = { id: string; heading: string; items: NavChild[] }
 
@@ -32,6 +31,7 @@ const legalLinks = [
   { href: '/privacy-policy', label: 'Privacy Policy' },
   { href: '/cookie-policy', label: 'Cookie Policy' },
   { href: '/affiliate-disclosure', label: 'Affiliate Disclosure' },
+  { href: '/sms-terms', label: 'SMS Terms' },
 ]
 
 function LinkedInIcon() {

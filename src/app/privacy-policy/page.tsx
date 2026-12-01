@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import CookiePreferencesButton from '@/components/cookie-preferences-button'
 
 export const metadata: Metadata = {
@@ -42,7 +43,9 @@ export default function PrivacyPolicy() {
               <li>
                 <strong>Text messages to (520) 222-8104</strong> — not collected by this website.
                 Texts are handled by Clarke&apos;s phone and messaging services, and AI tools may help with
-                them (see section 4).
+                them (see section 4). Mobile numbers and text messaging consent are not shared with third
+                parties or affiliates for their marketing. See the{' '}
+                <Link href="/sms-terms/" className="text-blue-600 hover:underline">SMS Terms</Link>.
               </li>
               <li>
                 <strong>LinkedIn messages or connection requests</strong> — governed by{' '}
