@@ -98,7 +98,9 @@ export default function TabsPage() {
                   <span className="text-gray-900 font-medium">
                     {i + 1}. {b.label}
                   </span>
-                  <span className="text-gray-900 font-bold whitespace-nowrap">{b.pct.toFixed(1)}%</span>
+                  <span className="text-gray-900 font-bold whitespace-nowrap">
+                    {b.pct.toFixed(1)}%
+                  </span>
                 </div>
                 <div className="h-2 bg-gray-100 rounded">
                   <div className="h-2 bg-purple-700 rounded" style={{ width: `${b.pct * 2}%` }} />
