@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc pl-6 text-gray-700 space-y-1 mt-2">
               <li>
                 <strong>Text messages to (520) 222-8104</strong> — handled by your carrier and Clarke&apos;s phone.
-                Not stored by this website.
+                Not stored by this website. See section 4 for how AI tools may help with replies.
               </li>
               <li>
                 <strong>LinkedIn messages or connection requests</strong> — governed by{' '}
@@ -84,7 +84,58 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900">4. Analytics</h2>
+            <h2 className="text-xl font-bold text-gray-900">4. How AI Tools Are Used</h2>
+            <p className="text-gray-700">
+              Clarke uses artificial intelligence (AI) tools across all of his workflows and business
+              processes. If you contact Clarke, book a session, or work with him, assume that AI tools
+              may help process what you share. In practice that includes:
+            </p>
+            <ul className="list-disc pl-6 text-gray-700 space-y-2 mt-2">
+              <li>
+                <strong>Replies and messages</strong> — AI may answer a first text from a new contact,
+                and may draft replies to texts and emails, including scheduling and follow-ups.
+              </li>
+              <li>
+                <strong>Sessions and notes</strong> — AI transcribes and summarizes Walk and Talk
+                sessions and meetings, and organizes notes, topics, and action items.
+              </li>
+              <li>
+                <strong>Client records and payments</strong> — AI helps keep contact and client records
+                (CRM) up to date, track bookings and payments, and prepare follow-up tasks.
+              </li>
+              <li>
+                <strong>Analytics</strong> — AI helps analyze site traffic and conversion data (see
+                section 5) to decide what to improve.
+              </li>
+              <li>
+                <strong>Content and this website</strong> — AI assists with research, writing, editing,
+                and building the pages and code of this site.
+              </li>
+            </ul>
+            <p className="text-gray-700 mt-2">
+              <strong>A human stays in charge.</strong> Clarke reviews and approves anything
+              client-facing before it is final, apart from a first automated greeting to a new
+              contact, which says it comes from an assistant. AI is not used to make automated
+              decisions that have legal or similarly significant effects on you.
+            </p>
+            <p className="text-gray-700 mt-2">
+              <strong>Who provides these tools.</strong> The tools come from established US providers,
+              including Microsoft (Microsoft 365 Copilot and Teams), Anthropic (Claude), and the AI
+              features built into the phone and texting, CRM, payment, and analytics services Clarke
+              uses. Each provider handles data under its own privacy terms. Where the option exists,
+              Clarke uses business versions or settings under which providers do not train their
+              models on your content. Your information is never sold, and it is not used to build
+              advertising profiles.
+            </p>
+            <p className="text-gray-700 mt-2">
+              <strong>Your choice.</strong> If you would rather your messages or sessions not be
+              handled by AI tools, tell Clarke before or during an engagement and he will explain what
+              can be done without them.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900">5. Analytics</h2>
             <p className="text-gray-700">
               This site uses Google Analytics 4 (GA4) and Microsoft Clarity, loaded via Google Tag Manager (GTM).
               GA4 records which pages are visited, general location (country/region), device type, referral
@@ -120,19 +171,19 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900">5. Cookies</h2>
+            <h2 className="text-xl font-bold text-gray-900">6. Cookies</h2>
             <p className="text-gray-700">
               See the{' '}
               <a href="/cookie-policy" className="text-blue-600 hover:underline">
                 Cookie Policy
               </a>{' '}
               for full details, including the cookies each service sets. In short: necessary cookies store
-              your choice; analytics cookies follow the rules in section 4.
+              your choice; analytics cookies follow the rules in section 5.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900">6. Affiliate Links</h2>
+            <h2 className="text-xl font-bold text-gray-900">7. Affiliate Links</h2>
             <p className="text-gray-700">
               Some links on this site are Amazon affiliate links (tag: <code>clarkemoyer-20</code>). If you
               click an affiliate link and make a purchase, Clarke may earn a small commission at no extra cost
@@ -145,7 +196,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900">7. Third-Party Services Summary</h2>
+            <h2 className="text-xl font-bold text-gray-900">8. Third-Party Services Summary</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-gray-700 border-collapse mt-2">
                 <thead>
@@ -171,27 +222,36 @@ export default function PrivacyPolicy() {
                     </td>
                   </tr>
                   <tr>
+                    <td className="p-3 border border-gray-200">Microsoft 365 Copilot and Anthropic Claude</td>
+                    <td className="p-3 border border-gray-200">AI drafting, summaries, notes and analysis (see section 4)</td>
+                    <td className="p-3 border border-gray-200">
+                      <a href="https://privacy.microsoft.com/privacystatement" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Microsoft</a>
+                      {', '}
+                      <a href="https://www.anthropic.com/legal/privacy" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Anthropic</a>
+                    </td>
+                  </tr>
+                  <tr className="bg-gray-50">
                     <td className="p-3 border border-gray-200">Google Analytics 4 (via GTM)</td>
-                    <td className="p-3 border border-gray-200">Site traffic and conversion analytics (see section 4)</td>
+                    <td className="p-3 border border-gray-200">Site traffic and conversion analytics (see section 5)</td>
                     <td className="p-3 border border-gray-200">
                       <a href="https://policies.google.com/privacy" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Google</a>
                     </td>
                   </tr>
-                  <tr className="bg-gray-50">
+                  <tr>
                     <td className="p-3 border border-gray-200">Microsoft Clarity (via GTM)</td>
                     <td className="p-3 border border-gray-200">Session replays and heatmaps (only after Accept All)</td>
                     <td className="p-3 border border-gray-200">
                       <a href="https://privacy.microsoft.com/privacystatement" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Microsoft</a>
                     </td>
                   </tr>
-                  <tr>
+                  <tr className="bg-gray-50">
                     <td className="p-3 border border-gray-200">Amazon Associates</td>
                     <td className="p-3 border border-gray-200">Affiliate links (disclosed)</td>
                     <td className="p-3 border border-gray-200">
                       <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Amazon</a>
                     </td>
                   </tr>
-                  <tr className="bg-gray-50">
+                  <tr>
                     <td className="p-3 border border-gray-200">Free For Charity</td>
                     <td className="p-3 border border-gray-200">Nonprofit referrals (separate site)</td>
                     <td className="p-3 border border-gray-200">
@@ -204,7 +264,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900">8. Your Rights and Choices</h2>
+            <h2 className="text-xl font-bold text-gray-900">9. Your Rights and Choices</h2>
             <p className="text-gray-700">
               You can change your analytics choice at any time:{' '}
               <CookiePreferencesButton className="text-blue-600 hover:underline" />. Clearing your browser
@@ -229,7 +289,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900">9. Contact</h2>
+            <h2 className="text-xl font-bold text-gray-900">10. Contact</h2>
             <p className="text-gray-700">
               Questions about this policy? Reach Clarke via{' '}
               <a

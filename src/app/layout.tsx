@@ -4,6 +4,7 @@ import "./globals.css";
 import CookieConsent from '@/components/cookie-consent';
 import ConversionTracker from '@/components/ConversionTracker';
 import Navigation from '@/components/Navigation';
+import SiteFooter from '@/components/SiteFooter';
 import { personSchema, SchemaScript } from '@/lib/schema';
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
@@ -85,6 +86,7 @@ export default function RootLayout({
         </a>
         <Navigation />
         <main id="main-content" tabIndex={-1} className="outline-none pt-16 lg:pt-40">{children}</main>
+        <SiteFooter />
         <CookieConsent />
         <ConversionTracker />
       </body>

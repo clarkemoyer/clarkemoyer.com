@@ -36,7 +36,7 @@ export default function CookiePolicy() {
               European Economic Area, United Kingdom and Switzerland are opt-in; elsewhere, Google
               Analytics runs by default and you can opt out. Microsoft Clarity runs only after you
               choose &quot;Accept All&quot;. A Global Privacy Control signal is treated as an opt-out.
-              See section 4 of the{' '}
+              See section 5 of the{' '}
               <a href="/privacy-policy" className="text-blue-600 hover:underline">
                 Privacy Policy
               </a>{' '}

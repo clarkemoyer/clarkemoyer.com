@@ -10,7 +10,7 @@ export default function Navigation() {
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null)
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[999]">
+    <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-[999]">
       {/* Top Header Bar */}
       <div className="bg-black/40 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
