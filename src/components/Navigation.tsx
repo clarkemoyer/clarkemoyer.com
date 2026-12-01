@@ -215,7 +215,7 @@ export default function Navigation() {
                     </svg>
                   </button>
                   <div
-                    className={`absolute top-full left-0 mt-0 bg-black/95 backdrop-blur-sm border border-white/30 rounded-b min-w-[140px] z-[1000] shadow-2xl transition-opacity ${link.children.some((c) => c.group) ? 'grid grid-cols-2 gap-x-2 py-2' : ''} ${openDropdown === link.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+                    className={`absolute top-full left-0 mt-0 bg-black/95 backdrop-blur-sm border border-white/30 rounded-b min-w-[140px] z-[1000] shadow-2xl transition-opacity ${link.children.some((c) => c.group) ? 'grid w-max grid-cols-[max-content_max-content] gap-x-2 py-2' : ''} ${openDropdown === link.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
                     style={{ zIndex: 1000 }}
                   >
                     {groupChildren(link.children).map(({ group, items }) => (
