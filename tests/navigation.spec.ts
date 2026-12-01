@@ -22,7 +22,7 @@ test.describe('Navigation', () => {
   test('shared Navigation component renders with search link', async ({ page }) => {
     const response = await page.goto('/cookie-policy/')
     expect(response?.status()).toBe(200)
-    await expect(page.locator('nav')).toBeVisible()
+    await expect(page.locator('nav[aria-label="Main navigation"]')).toBeVisible()
     const searchEl = page.locator(`[aria-label="${testConfig.navigation.searchLabel}"]`)
     await expect(searchEl).toBeVisible({ timeout: 15000 })
     await expect(searchEl).toHaveAttribute('href', /duckduckgo\.com/)
@@ -63,7 +63,7 @@ test.describe('Navigation', () => {
 
   test('Walk and Talk is a top-level featured link', async ({ page }) => {
     await page.goto('/cookie-policy/')
-    const link = page.locator('nav').getByRole('link', { name: /^WALK AND TALK$/ })
+    const link = page.locator('nav[aria-label="Main navigation"]').getByRole('link', { name: /^WALK AND TALK$/ })
     await expect(link).toBeVisible()
     await link.click()
     await page.waitForURL('**/walk-and-talk/**', { timeout: 8000 })
@@ -71,7 +71,7 @@ test.describe('Navigation', () => {
 
   test('each branch dropdown contains its expected links', async ({ page }) => {
     await page.goto('/cookie-policy/')
-    const nav = page.locator('nav')
+    const nav = page.locator('nav[aria-label="Main navigation"]')
     const branches: [string, RegExp[]][] = [
       [
         'EDUCATION',
@@ -103,7 +103,7 @@ test.describe('Navigation', () => {
 
   test('referral programs and legacy offer are not top-level items', async ({ page }) => {
     await page.goto('/cookie-policy/')
-    const nav = page.locator('nav')
+    const nav = page.locator('nav[aria-label="Main navigation"]')
     await expect(nav.getByRole('link', { name: /WGU REFERRAL PROGRAM/i })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: /PSU-ARL REFERRAL PROGRAM/i })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: /Personal Project Manager/i })).toHaveCount(0)
@@ -113,7 +113,7 @@ test.describe('Navigation', () => {
   test('TABS link opens the TABS page', async ({ page }) => {
     await page.goto('/cookie-policy/')
     await page
-      .locator('nav')
+      .locator('nav[aria-label="Main navigation"]')
       .getByRole('link', { name: /^TABS$/ })
       .click()
     await page.waitForURL('**/tabs/**', { timeout: 8000 })
@@ -155,7 +155,7 @@ test.describe('Navigation', () => {
 
   test('ABOUT > Who I Am nav link navigates correctly', async ({ page }) => {
     await page.goto('/cookie-policy/')
-    const about = page.locator('nav').getByText('ABOUT', { exact: true })
+    const about = page.locator('nav[aria-label="Main navigation"]').getByText('ABOUT', { exact: true })
     await about.hover()
     await page
       .getByRole('link', { name: /Who I Am/i })
@@ -167,7 +167,7 @@ test.describe('Navigation', () => {
 
   test('FUN > Cooking nav link navigates correctly', async ({ page }) => {
     await page.goto('/cookie-policy/')
-    const fun = page.locator('nav').getByText('FUN', { exact: true })
+    const fun = page.locator('nav[aria-label="Main navigation"]').getByText('FUN', { exact: true })
     await fun.hover()
     await page
       .getByRole('link', { name: /^COOKING$/i })

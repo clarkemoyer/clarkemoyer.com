@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import CookiePreferencesButton from '@/components/cookie-preferences-button'
-import { groupChildren, navLinks } from '@/lib/navigation'
 import Image from 'next/image'
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
 
@@ -335,82 +333,6 @@ export default async function Home() {
           </Link>
         </div>
       </section>
-
-      {/* Footer Navigation */}
-      <footer id="menu-footer" className="bg-gray-100 py-10 sm:py-12">
-        <div className="mx-auto max-w-4xl px-4">
-          <nav aria-label="Footer navigation">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-8 text-sm sm:grid-cols-3">
-              <div>
-                <h2 className="mb-2 font-bold tracking-wide text-gray-900">WORK WITH CLARKE</h2>
-                <ul className="space-y-1.5">
-                  {navLinks
-                    .filter((l) => !l.children && l.href)
-                    .map((l) => (
-                      <li key={l.id}>
-                        <Link
-                          href={l.href!}
-                          className="text-xs font-medium tracking-wide text-gray-700 hover:text-gray-900 hover:underline"
-                        >
-                          {l.label}
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-              {navLinks
-                .flatMap((l) =>
-                  groupChildren(l.children ?? []).map((g) => ({
-                    id: `${l.id}-${g.group ?? 'all'}`,
-                    heading: g.group ?? l.label,
-                    items: g.items,
-                  }))
-                )
-                .map((col) => (
-                  <div key={col.id}>
-                    <h2 className="mb-2 font-bold tracking-wide text-gray-900">{col.heading}</h2>
-                    <ul className="space-y-1.5">
-                      {col.items.map((c) => (
-                        <li key={c.id}>
-                          <Link
-                            href={c.href}
-                            className="text-xs font-medium tracking-wide text-gray-700 hover:text-gray-900 hover:underline"
-                          >
-                            {c.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-            </div>
-          </nav>
-          <div className="mt-8 border-t border-gray-300 pt-8 text-center text-gray-700">
-            <p className="text-sm sm:text-base">
-              Copyright © 2010–2026 Hosted on Free For Charity Hosting
-            </p>
-            <div className="mt-4 flex flex-col flex-wrap items-center justify-center gap-3 text-sm sm:flex-row sm:gap-x-5 sm:gap-y-2">
-              <Link href="/privacy-policy" className="text-gray-700 underline hover:text-gray-900">
-                Privacy Policy
-              </Link>
-              <Link href="/cookie-policy" className="text-gray-700 underline hover:text-gray-900">
-                Cookie Policy
-              </Link>
-              <Link
-                href="/affiliate-disclosure"
-                className="text-gray-700 underline hover:text-gray-900"
-              >
-                Affiliate Disclosure
-              </Link>
-              <CookiePreferencesButton className="text-sm text-gray-700 underline hover:text-gray-900" />
-            </div>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-600">
-              This site contains affiliate links. As an Amazon Associate I earn from qualifying
-              purchases at no extra cost to you.
-            </p>
-          </div>
-        </div>
-      </footer>
     </>
   )
 }
