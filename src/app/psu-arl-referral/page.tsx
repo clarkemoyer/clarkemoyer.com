@@ -5,6 +5,7 @@ import ConsultCta from '@/components/ConsultCta'
 import './psu-arl-referral.css'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/psu-arl-referral/' },
   title: 'PSU-ARL Employee Referral Program',
   description:
     'Please connect with me for referrals to open positions at the Penn State Applied Research Laboratory.',

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/resume/' },
   title: 'IT Project Management Resume of Clarke Moyer',
   description: 'Professional resume of Clarke Moyer — DoD contractor, Army veteran, IT professional, and entrepreneur.',
   openGraph: {

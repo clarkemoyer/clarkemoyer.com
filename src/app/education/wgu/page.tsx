@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/education/wgu/' },
   title: 'WGU — BS-IT & MBA-ITM | Clarke Moyer',
   description: 'Clarke Moyer earned both a BS in Information Technology and an MBA in IT Management from Western Governors University — a competency-based program that integrates industry cert prep.',
   openGraph: {

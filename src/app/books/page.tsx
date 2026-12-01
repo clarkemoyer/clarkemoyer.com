@@ -4,6 +4,7 @@ import { amznSearch } from '@/lib/amazon'
 import ConsultCta from '@/components/ConsultCta'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/books/' },
   title: 'Books & Reading',
   description:
     'Books Clarke Moyer has read, from leadership and psychology to cartoon histories and certification guides.',

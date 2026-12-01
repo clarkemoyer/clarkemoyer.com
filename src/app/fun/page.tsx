@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/fun/' },
   title: 'Fun',
   description: 'An Assortment of Other Fun Things I enjoy, including hobbies, entertainment, and more.',
   openGraph: {

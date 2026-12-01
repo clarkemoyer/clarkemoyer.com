@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/cooking/' },
   title: 'Cooking',
   description: "Clarke Moyer's cooking page — recipes from a household where the wife is a trained chef.",
   openGraph: {

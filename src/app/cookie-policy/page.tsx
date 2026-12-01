@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import CookiePreferencesButton from '@/components/cookie-preferences-button'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/cookie-policy/' },
   title: 'Cookie Policy',
   description: 'Cookie Policy for clarkemoyer.com',
 }

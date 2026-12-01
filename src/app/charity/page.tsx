@@ -3,6 +3,7 @@ import CTAButtons from '@/components/CTAButtons'
 import { getContentFile } from '@/lib/content'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/charity/' },
   title: 'Free For Charity',
   description:
     'I have been actively involved in providing free IT, business, and marketing services to charitable organizations.',
