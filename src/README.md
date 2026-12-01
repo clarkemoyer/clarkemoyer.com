@@ -27,7 +27,7 @@ src/
 │   ├── free-for-charity/         # Free For Charity (redirect alias)
 │   ├── charity/                  # Free For Charity (canonical)
 │   ├── learn-free-charity/       # Learning resources (nonprofit)
-│   ├── personal-project-manager/ # Personal project manager (stub)
+│   ├── personal-project-manager/ # Legacy offer notice, points to Walk and Talk
 │   ├── privacy-policy/           # Privacy policy
 │   └── cookie-policy/            # Cookie policy
 ├── components/
