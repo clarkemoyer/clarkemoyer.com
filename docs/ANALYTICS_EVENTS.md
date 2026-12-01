@@ -6,18 +6,63 @@ A push happens **only** when the visitor has saved cookie consent with
 analytics enabled. Visitors who decline, or who have not answered the banner,
 send nothing.
 
-The code alone does not reach GA4. GTM (`GTM-5JL6TDQW`) needs one trigger and
-one tag, described below, before the events show up in GA4 (`G-C2Q1HC0GVQ`).
+GTM (`GTM-5JL6TDQW`) forwards them to GA4 (`G-C2Q1HC0GVQ`). That setup went
+live on 2026-12-01 as GTM version 5 and is described under "Current setup"
+below. The "GTM setup" and "GA4 setup" sections further down are kept as the
+from-scratch reference.
+
+## Current setup (live since 2026-12-01)
+
+**GTM version 5, "Conversion events + consent gating"**
+
+| Item                            | Type                                                                | Fires on                         |
+| ------------------------------- | ------------------------------------------------------------------- | -------------------------------- |
+| `Google Tag` (G-C2Q1HC0GVQ)     | Google Tag, once per page                                           | `CE - Analytics consent granted` |
+| `Microsoft Clarity - Official`  | Clarity template                                                    | `CE - Analytics consent granted` |
+| `GA4 Event - Conversion events` | GA4 Event, name `{{Event}}`, 10 parameters from `DLV - *` variables | `CE - Conversion events`         |
+
+- `CE - Analytics consent granted`: Custom Event `consent_update` where
+  `{{DLV - analytics_consent}}` equals `granted`. The cookie banner pushes
+  `consent_update` when a visitor saves a choice, and again on every page load
+  for a visitor who already chose (`src/components/cookie-consent/index.tsx`).
+- `CE - Conversion events`: Custom Event matching the regex in step 2 below.
+- Before version 5, the Google Tag fired on `Initialization - All Pages` and
+  Clarity on `All Pages`, so both ran for every visitor before the cookie
+  banner was answered. The GTM loader itself still runs on every page, but no
+  tag fires and nothing is sent to Google or Microsoft until analytics consent
+  is granted. Visitor counts in GA4 and Clarity dropped from this date because
+  of that change, not because of a traffic change.
+- Rollback: Tag Manager → Versions → version 4 → Publish.
+
+**GA4 property 362129069 (stream `http://www.clarkemoyer.com - GA4`)**
+
+- Custom dimensions (event scope): Booking type, Contact method, Affiliate
+  network, ASIN, Referral program, CTA destination.
+- Enhanced measurement: page views (with history changes), scrolls and file
+  downloads on. **Outbound clicks stay off**: GA4's built-in outbound click
+  event sends the full link URL, and the Bookings URL contains a mailbox
+  address. `walk_and_talk_booking_click` covers that click without it.
+- Search Console: `clarkemoyer.com` (Domain property) linked on 2026-12-01.
+  The Search Console reports appear in GA4 under Reports once data flows
+  (allow a couple of days).
+- Key events: GA4 only lists an event for starring once it has processed it
+  (up to 24 hours). Mark `walk_and_talk_booking_click` and `contact_click`
+  (plus `affiliate_click` and `referral_click` if wanted) under
+  Admin → Data display → Events → Recent events.
+- Verified 2026-12-01: with no consent saved, the page loaded only `gtm.js`
+  (no GA4 or Clarity requests). After "Accept All", GA4 and Clarity loaded, and
+  a Bookings click showed up in GA4 Realtime as `walk_and_talk_booking_click`.
+  Those test clicks (2) are in the 2026-12-01 data.
 
 ## Events
 
-| Event | Fires when someone clicks | Parameters | Mark as key event? |
-| --- | --- | --- | --- |
-| `walk_and_talk_booking_click` | A Microsoft Bookings link (`outlook.office.com/bookwithme/...`) on any page | `booking_type` (meeting type id, or `booking_page`), `link_url` (always `https://outlook.office.com/bookwithme/`), `link_text`, `page_path` | **Yes.** Primary conversion. |
-| `contact_click` | `mailto:`, `sms:`, `tel:` links, or Clarke's LinkedIn profile | `contact_method` (`mailto`, `sms`, `tel`, `linkedin`), `link_url` and `link_text` (for mailto/sms/tel both are just the method name), `page_path` | **Yes.** Secondary lead. |
-| `affiliate_click` | Any Amazon link | `affiliate_network` (`amazon`), `affiliate_tag`, `asin` (when the link has one), `link_url`, `page_path` | **Yes**, if you want affiliate clicks in the key-event report. Revenue itself stays in Amazon Associates. |
-| `referral_click` | Outbound links for the WGU (`wgu.edu`) or Penn State ARL (`psu.wd1.myworkdayjobs.com`, `arl.army.mil`) programs | `referral_program` (`wgu`, `psu_arl`), `link_url`, `page_path` | Optional. Low volume, so a key event makes it easy to see. |
-| `walk_and_talk_cta_click` | An internal link to `/walk-and-talk/` or `/contact/` from another page | `cta_destination`, `link_url`, `link_text`, `page_path` | **No.** This is a funnel step, useful for seeing which pages send people to the booking page. |
+| Event                         | Fires when someone clicks                                                                                       | Parameters                                                                                                                                        | Mark as key event?                                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `walk_and_talk_booking_click` | A Microsoft Bookings link (`outlook.office.com/bookwithme/...`) on any page                                     | `booking_type` (meeting type id, or `booking_page`), `link_url` (always `https://outlook.office.com/bookwithme/`), `link_text`, `page_path`       | **Yes.** Primary conversion.                                                                              |
+| `contact_click`               | `mailto:`, `sms:`, `tel:` links, or Clarke's LinkedIn profile                                                   | `contact_method` (`mailto`, `sms`, `tel`, `linkedin`), `link_url` and `link_text` (for mailto/sms/tel both are just the method name), `page_path` | **Yes.** Secondary lead.                                                                                  |
+| `affiliate_click`             | Any Amazon link                                                                                                 | `affiliate_network` (`amazon`), `affiliate_tag`, `asin` (when the link has one), `link_url`, `page_path`                                          | **Yes**, if you want affiliate clicks in the key-event report. Revenue itself stays in Amazon Associates. |
+| `referral_click`              | Outbound links for the WGU (`wgu.edu`) or Penn State ARL (`psu.wd1.myworkdayjobs.com`, `arl.army.mil`) programs | `referral_program` (`wgu`, `psu_arl`), `link_url`, `page_path`                                                                                    | Optional. Low volume, so a key event makes it easy to see.                                                |
+| `walk_and_talk_cta_click`     | An internal link to `/walk-and-talk/` or `/contact/` from another page                                          | `cta_destination`, `link_url`, `link_text`, `page_path`                                                                                           | **No.** This is a funnel step, useful for seeing which pages send people to the booking page.             |
 
 Privacy notes: the Bookings URL contains a mailbox address and `mailto:`/`sms:`
 links contain an address or phone number, and the visible text of those links
