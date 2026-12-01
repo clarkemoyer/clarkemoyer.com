@@ -78,7 +78,7 @@ export default function ContactPage() {
             <div className="flex-1">
               <h2 className="text-2xl font-bold text-gray-900 mb-2">Send a Text</h2>
               <p className="text-gray-700 mb-4">
-                Need a quick note first? Text Clarke directly — no voicemail, no gatekeeper.
+                Need a quick note first? Send Clarke a text.
               </p>
               <a
                 href="sms:5202228104"

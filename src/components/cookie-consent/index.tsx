@@ -195,7 +195,7 @@ export default function CookieConsent() {
                 ? 'We use cookies to improve your experience and analyze traffic. Accept all, decline non-essential cookies, or customize your preferences.'
                 : gpc
                   ? 'Your browser sent a Global Privacy Control signal, so analytics are off. Accept All turns on Google Analytics and Microsoft Clarity session recordings.'
-                  : 'We use Google Analytics to see which pages help visitors. Decline All opts you out. Accept All also allows Microsoft Clarity session recordings. We never sell your data.'}
+                  : 'We use Google Analytics to see which pages help visitors. Decline All opts you out. Accept All also allows Microsoft Clarity session recordings.'}
             </p>
             <div className="flex items-center gap-4 text-[11px] text-gray-500 sm:text-xs">
               <Link href="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</Link>
