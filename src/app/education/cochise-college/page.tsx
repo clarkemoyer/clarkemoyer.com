@@ -4,7 +4,7 @@ import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/education/cochise-college/' },
-  title: 'Cochise College — AAS Electronics Technology | Clarke Moyer',
+  title: 'Cochise College — AAS Electronics Technology',
   description: 'Clarke Moyer earned an Associate of Applied Science in Electronics Technology (With Honors) from Cochise College during his US Army service at Fort Huachuca.',
   openGraph: {
     title: 'Cochise College — AAS Electronics Technology | Clarke Moyer',
