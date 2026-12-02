@@ -5,7 +5,7 @@ import ConsultCta from '@/components/ConsultCta';
 export const metadata: Metadata = {
   alternates: { canonical: '/education/' },
   title: 'Education',
-  description: "Clarke Moyer's academic journey: Penn State Smeal eDBA (in progress), WGU BS-IT, MBA-ITM, UMUC graduate certificate, and Cochise College AAS in Electronics Technology.",
+  description: "Clarke Moyer's education: Penn State Smeal eDBA (in progress), WGU BS-IT and MBA-ITM, a UMUC graduate certificate and a Cochise College AAS.",
   openGraph: {
     title: 'Education | Clarke Moyer',
     description: "Clarke Moyer's academic journey from electronics fundamentals to doctoral research.",

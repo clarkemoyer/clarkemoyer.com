@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   alternates: { canonical: '/education/smeal-dba/' },
   title: 'Penn State Smeal eDBA',
-  description: 'Clarke Moyer is pursuing an Executive Doctor of Business Administration (eDBA) at Penn State Smeal College of Business, researching technology adoption barriers in organizations.',
+  description: 'Clarke Moyer is pursuing an Executive DBA at Penn State Smeal College of Business, researching barriers to technology adoption in organizations.',
   openGraph: {
     title: 'Penn State Smeal eDBA | Clarke Moyer',
     description: 'Clarke Moyer is pursuing an eDBA at Penn State Smeal, researching technology adoption barriers in organizations via the TABS platform.',

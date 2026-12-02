@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/professional-development/' },
   title: 'Professional Development',
   description:
-    'Clarke Moyer\'s complete record of professional development — industry conferences, academic residencies, professional chapter meetings, and technical training events spanning 2015–2026.',
+    'Clarke Moyer\'s professional development from 2015 to 2026: industry conferences, academic residencies, chapter meetings and technical training.',
   openGraph: {
     title: 'Professional Development | Clarke Moyer',
     description:
