@@ -4,6 +4,7 @@ import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 import { SMS_HREF, TEXT_NUMBER_DISPLAY, CONTACT_EMAIL } from '@/lib/contact'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/sms-terms/' },
   title: 'SMS Terms',
   description:
     'Terms for texting Clarke Moyer: what the messages are, how often they come, and how to opt out with STOP or get help with HELP.',

@@ -5,7 +5,7 @@ import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 const TABS_URL = 'https://technologyadoptionbarriers.org'
 
 const description =
-  "TABS, the Technology Adoption Barriers Survey, is Clarke Moyer's open-science doctoral research at Penn State Smeal on what stops organizations from getting value from new technology."
+  "TABS (Technology Adoption Barriers Survey) is Clarke Moyer's open-science doctoral research at Penn State Smeal on why organizations struggle to adopt technology."
 
 export const metadata: Metadata = {
   title: 'TABS: Technology Adoption Barriers Survey',

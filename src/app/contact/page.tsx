@@ -4,6 +4,7 @@ import { SMS_HREF, TEXT_NUMBER_DISPLAY } from '@/lib/contact'
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact/' },
   title: 'Contact',
   description:
     'Get in touch with Clarke Moyer for Walk and Talk consulting sessions, speaking engagements, or Free For Charity nonprofit assistance.',

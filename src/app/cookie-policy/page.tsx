@@ -4,7 +4,8 @@ import CookiePreferencesButton from '@/components/cookie-preferences-button'
 export const metadata: Metadata = {
   alternates: { canonical: '/cookie-policy/' },
   title: 'Cookie Policy',
-  description: 'Cookie Policy for clarkemoyer.com',
+  description:
+    'How clarkemoyer.com uses cookies for analytics and site features, and how to change your cookie preferences.',
 }
 
 const LAST_UPDATED = 'December 2026'
@@ -24,8 +25,8 @@ export default function CookiePolicy() {
             <p className="text-gray-700">
               Cookies are small text files placed on your device when you visit a website. They help
               the site remember your preferences and understand how you use it. Cookies can be
-              &quot;persistent&quot; (remain until they expire or are deleted) or &quot;session&quot;
-              (deleted when you close your browser).
+              &quot;persistent&quot; (remain until they expire or are deleted) or
+              &quot;session&quot; (deleted when you close your browser).
             </p>
           </section>
 
@@ -36,8 +37,8 @@ export default function CookiePolicy() {
               analytics cookies are set before you choose depends on your region: visitors in the
               European Economic Area, United Kingdom and Switzerland are opt-in; elsewhere, Google
               Analytics runs by default and you can opt out. Microsoft Clarity runs only after you
-              choose &quot;Accept All&quot;. A Global Privacy Control signal is treated as an opt-out.
-              See section 5 of the{' '}
+              choose &quot;Accept All&quot;. A Global Privacy Control signal is treated as an
+              opt-out. See section 5 of the{' '}
               <a href="/privacy-policy" className="text-blue-600 hover:underline">
                 Privacy Policy
               </a>{' '}
@@ -61,7 +62,9 @@ export default function CookiePolicy() {
               <table className="w-full text-sm text-gray-700 border-collapse mt-4">
                 <thead>
                   <tr className="bg-gray-100">
-                    <th className="text-left p-3 border border-gray-200 font-semibold">Cookie or storage</th>
+                    <th className="text-left p-3 border border-gray-200 font-semibold">
+                      Cookie or storage
+                    </th>
                     <th className="text-left p-3 border border-gray-200 font-semibold">Set by</th>
                     <th className="text-left p-3 border border-gray-200 font-semibold">Purpose</th>
                     <th className="text-left p-3 border border-gray-200 font-semibold">Lasts</th>
@@ -69,21 +72,33 @@ export default function CookiePolicy() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="p-3 border border-gray-200"><code>cookie-consent</code> (cookie and local storage)</td>
+                    <td className="p-3 border border-gray-200">
+                      <code>cookie-consent</code> (cookie and local storage)
+                    </td>
                     <td className="p-3 border border-gray-200">This site</td>
-                    <td className="p-3 border border-gray-200">Remembers your privacy choice (necessary)</td>
+                    <td className="p-3 border border-gray-200">
+                      Remembers your privacy choice (necessary)
+                    </td>
                     <td className="p-3 border border-gray-200">1 year</td>
                   </tr>
                   <tr className="bg-gray-50">
-                    <td className="p-3 border border-gray-200"><code>_ga</code>, <code>_ga_*</code></td>
+                    <td className="p-3 border border-gray-200">
+                      <code>_ga</code>, <code>_ga_*</code>
+                    </td>
                     <td className="p-3 border border-gray-200">Google Analytics</td>
-                    <td className="p-3 border border-gray-200">Distinguishes visitors and sessions</td>
+                    <td className="p-3 border border-gray-200">
+                      Distinguishes visitors and sessions
+                    </td>
                     <td className="p-3 border border-gray-200">Up to 2 years</td>
                   </tr>
                   <tr>
-                    <td className="p-3 border border-gray-200"><code>_clck</code>, <code>_clsk</code>, <code>CLID</code>, <code>MUID</code></td>
+                    <td className="p-3 border border-gray-200">
+                      <code>_clck</code>, <code>_clsk</code>, <code>CLID</code>, <code>MUID</code>
+                    </td>
                     <td className="p-3 border border-gray-200">Microsoft Clarity</td>
-                    <td className="p-3 border border-gray-200">Links pages viewed in one session for replays and heatmaps</td>
+                    <td className="p-3 border border-gray-200">
+                      Links pages viewed in one session for replays and heatmaps
+                    </td>
                     <td className="p-3 border border-gray-200">1 day to 1 year</td>
                   </tr>
                 </tbody>
