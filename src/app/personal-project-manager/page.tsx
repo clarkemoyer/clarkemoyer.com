@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/personal-project-manager/' },
   title: 'Personal Project Manager (Legacy Offer)',
   description:
-    'Clarke Moyer no longer offers the Personal Project Manager service. Book a Walk and Talk instead, and ask for a referral to a premier project manager if you need full-time support.',
+    'Clarke Moyer no longer offers Personal Project Manager. Book a Walk and Talk, or ask for a referral to a premier full-time project manager.',
   openGraph: {
     title: 'Personal Project Manager (Legacy Offer) | Clarke Moyer',
     description:

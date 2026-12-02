@@ -5,7 +5,7 @@ import ConsultCta from '@/components/ConsultCta';
 export const metadata: Metadata = {
   alternates: { canonical: '/education/wgu/' },
   title: 'WGU — BS-IT & MBA-ITM',
-  description: 'Clarke Moyer earned both a BS in Information Technology and an MBA in IT Management from Western Governors University — a competency-based program that integrates industry cert prep.',
+  description: 'Clarke Moyer earned a BS in Information Technology and an MBA in IT Management from WGU, a competency-based university that builds in cert prep.',
   openGraph: {
     title: 'WGU — BS-IT & MBA-ITM | Clarke Moyer',
     description: 'Clarke Moyer earned both a BS in Information Technology and an MBA in IT Management from Western Governors University.',

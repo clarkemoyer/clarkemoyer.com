@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/industry-conferences/' },
   title: 'Industry Conferences',
   description:
-    'Industry conferences Clarke Moyer has attended — VMworld, KubeCon + CloudNativeCon, and others. Clarke is a strong advocate for in-person industry conferences as a learning and certification accelerator.',
+    'Industry conferences Clarke Moyer has attended, including VMworld and KubeCon + CloudNativeCon, and how Clarke uses them to speed up learning and certification.',
   openGraph: {
     title: 'Industry Conferences | Clarke Moyer',
     description:
