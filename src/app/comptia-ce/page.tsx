@@ -9,7 +9,7 @@ const description =
 
 export const metadata: Metadata = {
   alternates: { canonical: '/comptia-ce/' },
-  title: 'Project+ CE Requirements and Managing CompTIA Continuing Education',
+  title: 'CompTIA Project+ CE Requirements and Renewal',
   description,
   openGraph: {
     title: 'Project+ CE Requirements and Managing CompTIA Continuing Education | Clarke Moyer',
