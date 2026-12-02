@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { YoutubeEmbed } from './YoutubeEmbed';
 import Link from 'next/link';
+import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/quotes/' },
@@ -118,6 +119,11 @@ export default function QuotesPage() {
           {quotes.map((quote) => (
             <QuoteCard key={quote.youtubeId} quote={quote} />
           ))}
+          <ConsultCta
+            testId="quotes-consult-cta"
+            heading="Working through technology change in your organization?"
+            body="Book a Walk and Talk for direct advice on technology adoption, program leadership and getting people on board with change."
+          />
         </div>
       </section>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ConsultCta from '@/components/ConsultCta';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/learn-free-charity/' },
@@ -79,6 +80,12 @@ export default function LearnFreeCharityPage() {
               Visit FreeForCharity.org
             </a>
           </div>
+          <ConsultCta
+            className="not-prose mt-12"
+            testId="learn-free-charity-consult-cta"
+            heading="Leading an IT or nonprofit technology program?"
+            body="Book a Walk and Talk for focused advice on technology adoption, program management and building team skills."
+          />
         </div>
       </section>
     </>
