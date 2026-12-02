@@ -5,7 +5,7 @@ import { amznSearch } from '@/lib/amazon'
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 
 const description =
-  'CompTIA Project+ moved from Good for Life to Continuing Education on October 1, 2025. How Project+ CE works, and how to manage CEUs, fees and renewal stacking across A+, Network+, Security+ and the rest of the CompTIA family.'
+  'CompTIA Project+ moved to Continuing Education on October 1, 2025. How Project+ CE works, plus CEUs, fees and renewal stacking with A+, Network+ and Security+.'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/comptia-ce/' },
