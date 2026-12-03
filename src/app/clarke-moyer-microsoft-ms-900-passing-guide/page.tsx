@@ -109,6 +109,13 @@ export default function MS900GuidePage() {
               AB-900 Study Guide on Microsoft Learn ↗
             </a>
           </p>
+          <p>
+            Microsoft also offers a free official AB-900 practice assessment on AI Skills Navigator. Use it as a
+            final readiness check.{' '}
+            <a href="https://aka.ms/AB900-PA" target="_blank" rel="noopener noreferrer">
+              AB-900 Practice Assessment ↗
+            </a>
+          </p>
 
           <h2>Books / Study Materials</h2>
 

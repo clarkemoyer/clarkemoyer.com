@@ -131,7 +131,7 @@ export const GUIDES: Guide[] = [
     credential: 'Microsoft 365 Certified: Fundamentals',
     issuer: 'Microsoft',
     status: 'retired',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-03',
     related: [
       'clarke-moyer-microsoft-ai-900-passing-guide',
       'clarke-moyer-microsoft-az-900-passing-guide',
