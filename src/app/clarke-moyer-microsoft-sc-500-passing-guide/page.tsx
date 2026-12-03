@@ -45,7 +45,7 @@ export default function SC500GuidePage() {
             <p className="text-amber-800 text-sm">
               Clarke holds this certification and keeps it active as Microsoft evolves the cloud security
               track. The SC-500 is a relatively new exam — objectives may be updated; always verify at{' '}
-              <a href="https://learn.microsoft.com" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a>{' '}
+              <a href="https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a>{' '}
               before purchasing study materials.
             </p>
             <p className="text-amber-800 text-sm mt-2">
@@ -81,7 +81,7 @@ export default function SC500GuidePage() {
               Cloud and AI Security Engineering. The fundamentals and study methodology remain the same, but
               be aware that current exam objectives place greater emphasis on AI workload security than the
               version Clarke sat. Always verify current exam objectives at{' '}
-              <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a>{' '}
+              <a href="https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a>{' '}
               before purchasing study materials.
             </p>
           </div>
@@ -117,8 +117,17 @@ export default function SC500GuidePage() {
           <p>
             Microsoft&rsquo;s official free learning path for SC-500 is comprehensive and directly mapped to exam objectives.
             Use it on your phone.{' '}
-            <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/" target="_blank" rel="noopener noreferrer">
+            <a href="https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" target="_blank" rel="noopener noreferrer">
               Microsoft SC-500 Learning Path ↗
+            </a>
+          </p>
+
+          <h3>Microsoft Practice Assessment (Free)</h3>
+          <p>
+            Microsoft offers a free official SC-500 practice assessment on AI Skills Navigator. Use it as a final
+            readiness check after the study guide&rsquo;s practice tests.{' '}
+            <a href="https://aka.ms/SC500-PA" target="_blank" rel="noopener noreferrer">
+              Microsoft SC-500 Practice Assessment ↗
             </a>
           </p>
 
