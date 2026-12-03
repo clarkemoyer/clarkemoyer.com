@@ -97,7 +97,7 @@ export const GUIDES: Guide[] = [
     credential: 'Microsoft Certified: Cloud and AI Security Engineer Associate',
     issuer: 'Microsoft',
     status: 'current',
-    dateModified: '2026-05-15',
+    dateModified: '2026-12-03',
     related: [
       'clarke-moyer-microsoft-sc-900-passing-guide',
       'clarke-moyer-microsoft-az-500-passing-guide',
