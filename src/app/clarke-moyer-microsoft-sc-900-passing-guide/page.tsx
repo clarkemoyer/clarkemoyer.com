@@ -113,6 +113,18 @@ export default function SC900GuidePage() {
             </a>
           </p>
 
+          <h2>Free Practice Assessment from Microsoft</h2>
+          <p>
+            Microsoft offers a free official practice assessment for this exam. The current version runs on AI Skills
+            Navigator and matches the real exam experience more closely than the older Microsoft Learn version, which
+            Microsoft no longer updates. Use it as a final readiness check after the study guide&rsquo;s practice tests.
+          </p>
+          <p>
+            <a href="https://aka.ms/SC900-PA" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline font-medium">
+              Microsoft practice assessment — Security, Compliance, and Identity Fundamentals ↗
+            </a>
+          </p>
+
           <h2>Books / Study Materials</h2>
 
           <h3 className="not-prose mt-8 text-xl font-bold text-gray-900">

@@ -46,7 +46,7 @@ export const GUIDES: Guide[] = [
     credential: 'Microsoft Certified: Azure Fundamentals',
     issuer: 'Microsoft',
     status: 'current',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-03',
     related: [
       'clarke-moyer-microsoft-ai-900-passing-guide',
       'clarke-moyer-microsoft-sc-900-passing-guide',
@@ -63,7 +63,7 @@ export const GUIDES: Guide[] = [
     credential: 'Microsoft Certified: Azure AI Fundamentals',
     issuer: 'Microsoft',
     status: 'current',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-03',
     related: [
       'clarke-moyer-microsoft-az-900-passing-guide',
       'clarke-moyer-microsoft-sc-900-passing-guide',
@@ -80,7 +80,7 @@ export const GUIDES: Guide[] = [
     credential: 'Microsoft Certified: Security, Compliance, and Identity Fundamentals',
     issuer: 'Microsoft',
     status: 'current',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-03',
     related: [
       'clarke-moyer-microsoft-sc-500-passing-guide',
       'clarke-moyer-cissp-certification-passing-guide',
