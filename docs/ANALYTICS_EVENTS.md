@@ -81,13 +81,17 @@ simply pauses; the reverse order would let Clarity run by default in the US.
 - Search Console: `clarkemoyer.com` (Domain property) linked on 2026-12-01.
   The Search Console reports appear in GA4 under Reports once data flows
   (allow a couple of days).
-- Key events: GA4 only lists an event for starring once it has processed it
-  (up to 24 hours). Mark `walk_and_talk_booking_click` and `contact_click`
-  (plus `affiliate_click` and `referral_click` if wanted) under
-  Admin → Data display → Events → Recent events.
-- Verified 2026-12-01: with no consent saved, the page loaded only `gtm.js`
-  (no GA4 or Clarity requests). After "Accept All", GA4 and Clarity loaded, and
-  a Bookings click showed up in GA4 Realtime as `walk_and_talk_booking_click`.
+- Key events: `walk_and_talk_booking_click` was marked as a key event on
+  2026-12-02. `contact_click`, `affiliate_click` and `referral_click` had no
+  hits yet as of 2026-12-04. GA4 only lists an event for starring after it has
+  processed one, so star each under Admin → Data display → Events → Recent
+  events once it appears.
+- Verified 2026-12-01 (GTM v5, before region-based consent): with no consent
+  saved, the page loaded only `gtm.js`. After "Accept All", GA4 and Clarity
+  loaded, and a Bookings click showed up in GA4 Realtime.
+- Verified 2026-12-01 (GTM v6 + region-based consent): a new visitor in a US
+  time zone got GA4 with `analytics_consent` granted and the notice banner,
+  and Clarity did not load until "Accept All".
   Those test clicks (2) are in the 2026-12-01 data.
 
 ## Events
@@ -142,8 +146,8 @@ confirmations to estimate the completion rate.
 2. **Admin → Data display → Events**: after the first events arrive (up to 24
    hours), turn on **Mark as key event** for `walk_and_talk_booking_click` and
    `contact_click`, plus `affiliate_click` and `referral_click` if wanted.
-   You can also create them ahead of time under **Key events → New key event**
-   with the exact event name.
+   The current GA4 UI has no way to create a key event by name before the
+   event has been seen.
 3. Optional: in **Admin → Key events**, give `walk_and_talk_booking_click` a
    default value (for example an expected value per booking click) so GA4
    reports estimated revenue for it.
