@@ -76,7 +76,7 @@ export default function WhoIAmPage() {
             in myself through both technical certifications and formal education.
           </p>
           <p>
-            I have earned 20 industry certifications along with many trainings. For more information regarding my
+            I have earned nearly 20 industry certifications along with many trainings. For more information regarding my
             DoD and industry IT certifications please visit my{' '}
             <a href="https://linkedin.com/in/clarkemoyer" target="_blank" rel="noopener noreferrer">
               LinkedIn Page

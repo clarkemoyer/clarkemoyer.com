@@ -43,7 +43,7 @@ export default function AI900GuidePage() {
 
           <div className="not-prose bg-amber-50 border-l-4 border-amber-500 p-5 mb-6">
             <p className="text-amber-800 text-sm">
-              Clarke holds this certification and maintains Microsoft credentials as the platform evolves.
+              Clarke hasn&rsquo;t taken this exam yet. It&rsquo;s on his list, and this guide applies the same method he used for his other certifications.
               The exam content and objectives are updated regularly by Microsoft — always verify current
               objectives at <a href="https://learn.microsoft.com" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a> before purchasing study materials.
             </p>
@@ -142,7 +142,7 @@ export default function AI900GuidePage() {
             </a>
           </p>
           <p className="not-prose text-gray-700 text-sm mt-2">
-            The AI-900 edition Clarke used, still useful for the core concepts:{' '}
+            The AI-900 edition, still useful for the core concepts:{' '}
             {amzn('B0CLRN4Y8G', 'Microsoft Azure AI Fundamentals AI-900 Study Guide')}
           </p>
 

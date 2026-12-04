@@ -70,7 +70,7 @@ export default function CertificationGuidesPage() {
 
           <div className="not-prose bg-blue-50 border border-blue-200 rounded-lg p-5 mb-8">
             <p className="text-blue-900 text-base leading-relaxed">
-              Clarke has earned 20 certifications across security, cloud, project management, and
+              Clarke has earned nearly 20 certifications across security, cloud, project management, and
               infrastructure. Each guide below reflects personal experience — not just exam prep.
             </p>
           </div>
@@ -682,20 +682,15 @@ export default function CertificationGuidesPage() {
               (Obtained: 2023-Jun-19)
             </li>
             <li>
-              <strong>Microsoft AZ-900: Azure Fundamentals</strong>
-            </li>
-            <li>
-              <strong>Microsoft AI-900: Azure AI Fundamentals</strong>
-            </li>
-            <li>
-              <strong>Microsoft SC-900: Security, Compliance, and Identity Fundamentals</strong>
-            </li>
-            <li>
               <strong>Microsoft Certified: Azure Security Engineer Associate (AZ-500)</strong>
               <br />
               (Obtained: 2020-Jun-16; expired 2022; Microsoft retired AZ-500 in 2026)
             </li>
           </ul>
+          <p>
+            <em>Planned next:</em> AZ-900 Azure Fundamentals, AI-901 Azure AI Fundamentals (formerly AI-900) and
+            SC-900 Security, Compliance, and Identity Fundamentals.
+          </p>
 
           <h3>Service Management</h3>
           <ul>

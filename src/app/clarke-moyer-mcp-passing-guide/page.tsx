@@ -25,7 +25,7 @@ const STUDY_RESOURCES = [
   {
     exam: 'AZ-900 Azure Fundamentals',
     guide: '/clarke-moyer-microsoft-az-900-passing-guide/',
-    note: 'The study guide Clarke used. Its bundled practice tests are the core of the method.',
+    note: 'The current study guide. Its bundled practice tests are the core of the method.',
     href: amznUrl('B0C8JKH9KM'),
     label: 'Microsoft Azure Fundamentals AZ-900 Study Guide',
   },
@@ -39,7 +39,7 @@ const STUDY_RESOURCES = [
   {
     exam: 'AI-901 Azure AI Fundamentals',
     guide: '/clarke-moyer-microsoft-ai-900-passing-guide/',
-    note: 'AI-901 replaced AI-900. Search for the current edition; the AI-900 guide Clarke used still covers the core concepts.',
+    note: 'AI-901 replaced AI-900. Search for the current edition; the AI-900 edition still covers the core concepts.',
     href: amznSearch('AI-901 Azure AI Fundamentals study guide'),
     label: 'Search Amazon: AI-901 Study Guides',
   },

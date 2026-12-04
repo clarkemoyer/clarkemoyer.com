@@ -43,7 +43,7 @@ export default function AZ900GuidePage() {
 
           <div className="not-prose bg-amber-50 border-l-4 border-amber-500 p-5 mb-6">
             <p className="text-amber-800 text-sm">
-              Clarke holds this certification and maintains Microsoft credentials as the platform evolves.
+              Clarke hasn&rsquo;t taken this exam yet. It&rsquo;s on his list, and this guide applies the same method he used for his other certifications.
               The exam content and objectives are updated regularly by Microsoft — always verify current
               objectives at <a href="https://learn.microsoft.com" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a> before purchasing study materials.
             </p>
