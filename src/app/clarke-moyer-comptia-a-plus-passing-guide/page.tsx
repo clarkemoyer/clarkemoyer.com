@@ -73,10 +73,10 @@ export default function APlusGuidePage() {
           <div className="not-prose bg-orange-50 border-l-4 border-orange-500 p-6 mb-8 rounded-r-lg">
             <p className="text-orange-900 font-semibold text-base leading-relaxed">
               ⚠️ <strong>A Note From Clarke:</strong> I no longer recommend pursuing CompTIA
-              certifications as a primary certification track. If your goal is DoD 8570/NICE
+              certifications as a primary certification track. If your goal is DoD 8140
               compliance or a career in cybersecurity, go directly to the CISSP track — it carries
-              significantly more weight and longevity. CompTIA certs are accepted as DoD 8570
-              baseline qualifiers but the CISSP supersedes them.{' '}
+              significantly more weight and longevity. CompTIA certs are approved for many DoD 8140
+              work roles (8140 replaced the old 8570 baselines in 2023), but the CISSP covers more.{' '}
               <Link
                 href="/clarke-moyer-cissp-certification-passing-guide"
                 className="text-orange-800 underline font-bold hover:text-orange-600"
@@ -228,7 +228,7 @@ export default function APlusGuidePage() {
             while studying.
           </p>
           <p>
-            A+ satisfies DoD 8570 IAT Level I (along with Network+ and a CE designation). If
+            A+ was an IAT Level I baseline under DoD 8570, and under DoD 8140, which replaced it in 2023, it is approved for work roles such as Technical Support Specialist and System Administrator. If
             you&rsquo;re on a DoD contract that requires it, earn it and move on. Long-term, the
             CISSP is the credential with the most leverage.
           </p>

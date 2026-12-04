@@ -161,9 +161,11 @@ export default function PMPGuidePage() {
 
           <h2>The PMP Exam Structure</h2>
           <p>
-            The current PMP exam is 180 questions — a mix of multiple choice, matching, hotspot, and
-            limited fill-in. You have 230 minutes. Questions are split roughly 50/50 between predictive
-            and agile/hybrid approaches. The exam tests situational judgment heavily — knowing the
+            PMI launched an updated PMP exam on July 9, 2026. It has 180 scored questions plus a few
+            unscored pretest items, in a mix of multiple choice, case-study sets, drag-and-drop,
+            matching and hotspot. You have 240 minutes. The domain weights are now People 33%, Process
+            41% and Business Environment 26%, and roughly 60% of questions use agile or hybrid
+            approaches, with the rest predictive. The exam tests situational judgment heavily — knowing the
             &ldquo;PMI way&rdquo; of handling project situations matters more than pure memorization.
           </p>
           <p>

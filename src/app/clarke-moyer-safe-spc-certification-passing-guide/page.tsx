@@ -42,7 +42,7 @@ export default function SAFeSPCGuidePage() {
         <div className="max-w-4xl mx-auto px-4 prose prose-lg">
 
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-5 mb-8 not-prose">
-            <p className="text-yellow-900 font-semibold text-sm">⚠️ This is NOT a self-study certification. The SAFe SPC requires attending an official <strong>4-day Scaled Agile instructor-led training event</strong>. Self-study alone will not make you eligible to sit for the exam. The exam is taken at the conclusion of the course.</p>
+            <p className="text-yellow-900 font-semibold text-sm">⚠️ This is NOT a self-study certification. The SAFe SPC requires attending an official <strong>4-day Scaled Agile instructor-led training event</strong>. Self-study alone will not make you eligible to sit for the exam. You take the exam online after the course, and the first attempt is included in the course fee if you take it within 60 days.</p>
           </div>
 
           <div className="not-prose bg-amber-50 border-l-4 border-amber-500 p-5 mb-8">
@@ -52,7 +52,7 @@ export default function SAFeSPCGuidePage() {
               maintaining it through version 6. This page covers the current exam but Clarke&rsquo;s journey
               started with SAFe 5 — the credential shown in his LinkedIn headline reflects the most recent
               active version (SPC6). Note that LinkedIn shows the <em>original certification date</em>, not the
-              renewal date — a 2020 SAFe SPC that&rsquo;s still active in 2025 represents five-plus years of
+              renewal date — a 2020 SAFe SPC that&rsquo;s still active in 2026 represents six-plus years of
               maintained professional standing, not a one-time achievement.
             </p>
           </div>
@@ -62,13 +62,13 @@ export default function SAFeSPCGuidePage() {
             <ol className="list-decimal ml-6 space-y-2 text-blue-800">
               <li>Create a public commitment — tell someone you&rsquo;re registering for the SPC course and when. The 4-day course is intense; knowing you&rsquo;ve announced it keeps you from bailing when the week gets hard.</li>
               <li>Audio-first in prep. Read SAFe 5.0 Distilled and related transformation context books as audio before the course. Walking in with a mental model of the SAFe framework makes the 4 days significantly more productive.</li>
-              <li>Engage fully during the course — the exam follows immediately after. The practice scenarios and exercises in class are the prep. Take notes, ask questions, do the work. This is your test bank.</li>
+              <li>Engage fully during the course — the exam comes soon after. The practice scenarios and exercises in class are the prep. Take notes, ask questions, do the work. This is your test bank.</li>
               <li>Don&rsquo;t over-study post-course. The exam is designed to be passable by an engaged participant. If you were present and active for 4 days, test your readiness with the provided practice and sit the exam promptly — don&rsquo;t let the window close.</li>
             </ol>
           </div>
 
           <p>
-            The SAFe Program Consultant (SPC) is Scaled Agile&rsquo;s implementation professional credential. SPCs
+            The SAFe Practice Consultant (SPC, called SAFe Program Consultant before SAFe 6.0) is Scaled Agile&rsquo;s implementation professional credential. SPCs
             are trained to lead SAFe transformations — they can train other SAFe practitioners and drive
             Lean-Agile change at enterprise scale. It&rsquo;s not a passive knowledge cert. It&rsquo;s a
             coach-and-implement credential.
@@ -92,8 +92,8 @@ export default function SAFeSPCGuidePage() {
               Scaled Agile SPC training event
             </a>{' '}
             — typically a 4-day live or virtual course delivered by a certified SAFe Training Partner.
-            The exam is administered during or immediately following that course. There is no way to
-            bypass the training event to sit for the exam independently.
+            The exam opens in your Scaled Agile learning plan after you complete that course. There is no
+            way to bypass the training event to sit for the exam independently.
           </p>
           <p>
             That said, what you do <em>before</em> the course matters a lot. Candidates who arrive with
@@ -139,8 +139,8 @@ export default function SAFeSPCGuidePage() {
             playing roles, and practicing facilitation.
           </p>
           <p>
-            The exam at the end tests whether you can apply the framework, not just recite it. Multiple
-            choice, scenario-based questions. Candidates who were engaged during the course find it
+            The exam tests whether you can apply the framework, not just recite it. It is a timed, closed-book,
+            web-based exam of 60 multiple-choice, scenario-based questions in 120 minutes. Candidates who were engaged during the course find it
             straightforward. Candidates who checked out during the 4 days find it hard.
           </p>
           <p>
@@ -153,7 +153,7 @@ export default function SAFeSPCGuidePage() {
           <p>
             SAFe credentials require renewal every year — you need to complete continuing education
             and pay a renewal fee to remain certified. Scaled Agile releases framework updates
-            regularly (currently SAFe 6.0). Stay connected to the{' '}
+            regularly (currently SAFe 6.0 and the newer AI-Empowered SPC exam). Stay connected to the{' '}
             <a href="https://scaledagile.com" target="_blank" rel="noopener noreferrer">Scaled Agile community</a>{' '}
             and the SA Community of Practice platform to track framework evolution and maintain your SPC.
           </p>
