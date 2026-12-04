@@ -70,7 +70,7 @@ export default function CertificationGuidesPage() {
 
           <div className="not-prose bg-blue-50 border border-blue-200 rounded-lg p-5 mb-8">
             <p className="text-blue-900 text-base leading-relaxed">
-              Clarke holds 23+ active certifications across security, cloud, project management, and
+              Clarke has earned 20 certifications across security, cloud, project management, and
               infrastructure. Each guide below reflects personal experience — not just exam prep.
             </p>
           </div>
@@ -597,7 +597,7 @@ export default function CertificationGuidesPage() {
           <h2>Industry Management Certifications (DFARS)</h2>
           <ul>
             <li>
-              <strong>Certified SAFe® 5/6 Program Consultant (SPC5)</strong>
+              <strong>Certified SAFe® 6 Practice Consultant (SPC6), first earned as SPC5</strong>
               <br />
               (Obtained: 2020-Oct-18) (License: 00763322-3362)
               <br />A SAFe implementation professional responsible for training leaders and change
@@ -678,6 +678,8 @@ export default function CertificationGuidesPage() {
           <ul>
             <li>
               <strong>Microsoft MS-900: Microsoft 365 Fundamentals</strong>
+              <br />
+              (Obtained: 2023-Jun-19)
             </li>
             <li>
               <strong>Microsoft AZ-900: Azure Fundamentals</strong>
@@ -689,7 +691,9 @@ export default function CertificationGuidesPage() {
               <strong>Microsoft SC-900: Security, Compliance, and Identity Fundamentals</strong>
             </li>
             <li>
-              <strong>Microsoft SC-500: Cloud and AI Security Engineer Associate</strong>
+              <strong>Microsoft Certified: Azure Security Engineer Associate (AZ-500)</strong>
+              <br />
+              (Obtained: 2020-Jun-16; expired 2022; Microsoft retired AZ-500 in 2026)
             </li>
           </ul>
 
@@ -698,11 +702,14 @@ export default function CertificationGuidesPage() {
             <li>
               <strong>ITIL 4 Foundation</strong>
             </li>
+            <li>
+              <strong>GitLab Certified Associate</strong>
+            </li>
           </ul>
 
           <h2>Degrees and Graduate Certificates</h2>
           <ul>
-            <li>DBA (Focus: IT Management) — Penn State University (In Progress)</li>
+            <li>DBA (Focus: IT Management) — Penn State University (Conferred 08/15/2026)</li>
             <li>
               GC-PM (Focus: Project Management) — University of Maryland (Completed 08/30/2012)
             </li>

@@ -43,13 +43,12 @@ export default function SC500GuidePage() {
 
           <div className="not-prose bg-amber-50 border-l-4 border-amber-500 p-5 mb-6">
             <p className="text-amber-800 text-sm">
-              Clarke holds this certification and keeps it active as Microsoft evolves the cloud security
-              track. The SC-500 is a relatively new exam — objectives may be updated; always verify at{' '}
+              Clarke earned SC-500&rsquo;s predecessor, AZ-500 (Azure Security Engineer Associate), in 2020. The SC-500 is a relatively new exam — objectives may be updated; always verify at{' '}
               <a href="https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a>{' '}
               before purchasing study materials.
             </p>
             <p className="text-amber-800 text-sm mt-2">
-              <strong>Note:</strong> Clarke holds this credential — verify the current exam code at Microsoft Learn before purchasing study materials, as Microsoft periodically updates exam numbers and objectives.
+              <strong>Note:</strong> Clarke sat AZ-500, the exam SC-500 replaced — verify the current exam code at Microsoft Learn before purchasing study materials, as Microsoft periodically updates exam numbers and objectives.
             </p>
           </div>
 
@@ -76,11 +75,11 @@ export default function SC500GuidePage() {
           <div className="not-prose bg-amber-50 border-l-4 border-amber-500 p-5 mb-8">
             <p className="font-bold text-amber-900">📋 A Note on Clarke&rsquo;s Version</p>
             <p className="text-amber-800 text-sm mt-1">
-              Clarke completed an earlier version of this certification track when it was more heavily focused on
-              core Azure security and Microsoft 365 security administration. The exam has since evolved toward
+              Clarke earned this track&rsquo;s predecessor, AZ-500, in June 2020, when it was focused on core Azure
+              security. The exam has since evolved toward
               Cloud and AI Security Engineering. The fundamentals and study methodology remain the same, but
               be aware that current exam objectives place greater emphasis on AI workload security than the
-              version Clarke sat. Always verify current exam objectives at{' '}
+              AZ-500 exam Clarke sat. Always verify current exam objectives at{' '}
               <a href="https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Learn</a>{' '}
               before purchasing study materials.
             </p>

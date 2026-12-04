@@ -4,10 +4,10 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   alternates: { canonical: '/education/smeal-dba/' },
   title: 'Penn State Smeal eDBA',
-  description: 'Clarke Moyer is pursuing an Executive DBA at Penn State Smeal College of Business, researching barriers to technology adoption in organizations.',
+  description: 'Clarke Moyer earned an Executive DBA at Penn State Smeal College of Business in 2026, researching barriers to technology adoption in organizations.',
   openGraph: {
     title: 'Penn State Smeal eDBA | Clarke Moyer',
-    description: 'Clarke Moyer is pursuing an eDBA at Penn State Smeal, researching technology adoption barriers in organizations via the TABS platform.',
+    description: 'Clarke Moyer earned an eDBA at Penn State Smeal in 2026, researching technology adoption barriers in organizations via the TABS platform.',
     type: 'website',
     url: '/education/smeal-dba/',
   },
@@ -26,11 +26,11 @@ export default function SmealDBAPage() {
             / Penn State Smeal College of Business
           </div>
           <div className="mt-2 mb-4">
-            <span className="inline-block bg-amber-500 text-white text-xs font-bold tracking-wider px-4 py-1.5 rounded-full">IN PROGRESS</span>
+            <span className="inline-block bg-green-700 text-white text-xs font-bold tracking-wider px-4 py-1.5 rounded-full">COMPLETED 2026</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold">Penn State Smeal</h1>
           <p className="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">
-            Executive Doctor of Business Administration (eDBA) — Started 2023
+            Executive Doctor of Business Administration (eDBA) — 2023 to 2026
           </p>
         </div>
       </section>
@@ -39,8 +39,8 @@ export default function SmealDBAPage() {
       <section className="bg-white py-16">
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex items-center gap-3 mb-4">
-            <span className="inline-block bg-amber-500 text-white text-xs font-bold tracking-wider px-3 py-1 rounded-full">IN PROGRESS</span>
-            <span className="text-gray-500 text-sm">Started 2023 — Cohort-based program</span>
+            <span className="inline-block bg-green-700 text-white text-xs font-bold tracking-wider px-3 py-1 rounded-full">COMPLETED 2026</span>
+            <span className="text-gray-500 text-sm">Class of 2026 — conferred August 15, 2026</span>
           </div>
           <h2 className="text-3xl font-bold text-gray-900 mb-2">Executive Doctor of Business Administration</h2>
           <p className="text-gray-500 text-sm mb-6">Penn State Smeal College of Business — State College, PA</p>
@@ -56,7 +56,7 @@ export default function SmealDBAPage() {
             </div>
             <div className="bg-gray-50 rounded-lg p-4">
               <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Status</div>
-              <div className="text-gray-800 font-medium">In Progress (started 2023)</div>
+              <div className="text-gray-800 font-medium">Conferred August 15, 2026</div>
             </div>
             <div className="bg-gray-50 rounded-lg p-4">
               <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Research Focus</div>
@@ -70,8 +70,9 @@ export default function SmealDBAPage() {
             organizational practice.
           </p>
           <p className="text-gray-700 leading-relaxed mb-6">
-            The program includes intensive in-person residencies in State College, PA. Clarke has completed 7 residencies
-            as of 2025 and participated in the Spisak Endowed Lecture Series in March 2026.
+            The program includes intensive in-person residencies in State College, PA. Clarke completed the
+            program&rsquo;s residencies, participated in the Spisak Endowed Lecture Series in March 2026, passed his
+            final oral defense in May 2026, and received the DBA at commencement on August 15, 2026.
           </p>
         </div>
       </section>

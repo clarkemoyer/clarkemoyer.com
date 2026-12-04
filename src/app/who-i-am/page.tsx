@@ -76,7 +76,7 @@ export default function WhoIAmPage() {
             in myself through both technical certifications and formal education.
           </p>
           <p>
-            I currently hold over 10 certifications and trainings. For more information regarding my
+            I have earned 20 industry certifications along with many trainings. For more information regarding my
             DoD and industry IT certifications please visit my{' '}
             <a href="https://linkedin.com/in/clarkemoyer" target="_blank" rel="noopener noreferrer">
               LinkedIn Page
@@ -85,7 +85,7 @@ export default function WhoIAmPage() {
           </p>
           <p>
             For formal education, I hold a BS-IT and an MBA-ITM from WGU as well as a graduate
-            certificate of project management from UMUC. I am pursuing the PSU Smeal eDBA Program.
+            certificate of project management from UMUC. In August 2026 I earned a Doctor of Business Administration (DBA) from Penn State&rsquo;s Smeal College of Business.
           </p>
           <p>
             I highly recommend WGU to anyone seeking to further their education. For more
