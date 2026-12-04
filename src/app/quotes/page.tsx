@@ -53,7 +53,7 @@ function QuoteCard({ quote }: { quote: Quote }) {
 
 const quotes: Quote[] = [
   {
-    lyric: "You can be addicted to a certain kind of sadness.",
+    lyric: "You can get addicted to a certain kind of sadness.",
     song: "Somebody That I Used to Know",
     artist: "Gotye (feat. Kimbra)",
     youtubeId: "8UVNT4wvIGY",

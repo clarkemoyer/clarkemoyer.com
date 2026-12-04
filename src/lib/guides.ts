@@ -182,7 +182,7 @@ export const GUIDES: Guide[] = [
     credential: 'Information Systems Security Engineering Professional (CISSP-ISSEP)',
     issuer: 'ISC2',
     status: 'current',
-    dateModified: '2026-04-28',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-cissp-certification-passing-guide',
       'clarke-moyer-comptia-security-plus-passing-guide',
@@ -199,7 +199,7 @@ export const GUIDES: Guide[] = [
     credential: 'CompTIA Security+',
     issuer: 'CompTIA',
     status: 'current',
-    dateModified: '2026-11-12',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-cissp-certification-passing-guide',
       'clarke-moyer-comptia-network-plus-passing-guide',
@@ -216,7 +216,7 @@ export const GUIDES: Guide[] = [
     credential: 'CompTIA Network+',
     issuer: 'CompTIA',
     status: 'current',
-    dateModified: '2026-05-12',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-comptia-a-plus-passing-guide',
       'clarke-moyer-comptia-security-plus-passing-guide',
@@ -233,7 +233,7 @@ export const GUIDES: Guide[] = [
     credential: 'CompTIA A+',
     issuer: 'CompTIA',
     status: 'current',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-comptia-network-plus-passing-guide',
       'clarke-moyer-comptia-security-plus-passing-guide',
@@ -267,7 +267,7 @@ export const GUIDES: Guide[] = [
     credential: 'Project Management Professional (PMP)',
     issuer: 'Project Management Institute',
     status: 'current',
-    dateModified: '2026-04-28',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-safe-spc-certification-passing-guide',
       'clarke-moyer-comptia-project-plus-passing-guide',
@@ -284,7 +284,7 @@ export const GUIDES: Guide[] = [
     credential: 'Certified SAFe Practice Consultant (SPC)',
     issuer: 'Scaled Agile',
     status: 'current',
-    dateModified: '2026-04-28',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-pmp-certification-passing-guide',
       'clarke-moyer-comptia-project-plus-passing-guide',
@@ -369,7 +369,7 @@ export const GUIDES: Guide[] = [
     credential: 'VMware Certified Professional 6 – Cloud Management and Automation',
     issuer: 'VMware',
     status: 'retired',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-vcp-am-passing-guide',
       'clarke-moyer-vcp5-dcv-passing-guide',
@@ -386,7 +386,7 @@ export const GUIDES: Guide[] = [
     credential: 'VMware Certified Professional – Application Modernization',
     issuer: 'VMware',
     status: 'retired',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-04',
     related: [
       'clarke-moyer-vcp6-cma-passing-guide',
       'clarke-moyer-microsoft-az-900-passing-guide',

@@ -163,14 +163,12 @@ export default function VCPAMGuidePage() {
               <li>Focus on application and network service delivery, not underlying infrastructure components</li>
               <li>The underlying cloud is now commoditized — AWS, Azure, GCP, and private clouds built on OpenStack/Kubernetes are fungible</li>
               <li>Certify on what runs ON the cloud, not what the cloud runs on</li>
-              <li><strong>KubeCon + CloudNativeCon</strong> (commonly called KubeCon) is co-located with <strong>CNCFCon</strong> &mdash; both run simultaneously at the same venue. Clarke recommends attending both. KubeCon is the Kubernetes-focused track; CNCFCon covers the broader CNCF project ecosystem. Clarke attended last year in Atlanta.</li>
+              <li><strong>KubeCon + CloudNativeCon</strong> (commonly called KubeCon) is the CNCF&rsquo;s flagship conference, with a day of CNCF-hosted co-located events (ArgoCon, BackstageCon, Platform Engineering Day and more) at the same venue. Clarke recommends attending both. Clarke attended in Atlanta in 2025.</li>
             </ul>
             <p className="text-amber-700">
               <a href="https://www.cncf.io" target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">Cloud Native Computing Foundation &rarr;</a>
               {' | '}
               <a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/" target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">KubeCon + CloudNativeCon &rarr;</a>
-              {' | '}
-              <a href="https://events.linuxfoundation.org/cncf-con/" target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">CNCFCon &rarr;</a>
             </p>
           </div>
 

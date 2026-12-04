@@ -82,13 +82,13 @@ export default function IndustryConferencesPage() {
             <p className="font-bold text-blue-900 text-xl mb-2">☸️ KubeCon + CloudNativeCon — Atlanta (2025)</p>
             <p className="text-blue-800 text-sm mb-3">
               The CNCF&rsquo;s flagship annual conference. Clarke attended in 2025 in Atlanta.{' '}
-              <strong>KubeCon + CloudNativeCon</strong> is co-located with <strong>CNCFCon</strong> &mdash; both run
-              simultaneously at the same venue. KubeCon is the Kubernetes-focused track; CNCFCon covers the
-              broader CNCF project ecosystem. Clarke recommends attending both.
+              The Monday before the main conference brings a day of <strong>CNCF-hosted co-located
+              events</strong> at the same venue, such as ArgoCon, BackstageCon, Observability Day and Platform
+              Engineering Day, which go deeper on individual CNCF projects. Clarke recommends adding them.
             </p>
             <ul className="list-disc ml-5 space-y-1 text-blue-800 text-sm mb-4">
               <li>The single best signal of where cloud-native infrastructure is heading</li>
-              <li>Co-located with CNCFCon — broader CNCF project ecosystem coverage</li>
+              <li>CNCF-hosted co-located events for deeper coverage of individual CNCF projects</li>
               <li>Recommended for anyone in cloud-native, containers, Kubernetes, or platform engineering</li>
             </ul>
             <p className="text-blue-700 text-sm">
@@ -100,15 +100,6 @@ export default function IndustryConferencesPage() {
               >
                 KubeCon + CloudNativeCon &rarr;
               </a>
-              {' | '}
-              <a
-                href="https://events.linuxfoundation.org/cncf-con/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium hover:underline"
-              >
-                CNCFCon &rarr;
-              </a>
             </p>
           </div>
 
@@ -118,7 +109,7 @@ export default function IndustryConferencesPage() {
             <li>Conferences that bundle certification vouchers with attendance are the highest ROI model — you learn and certify in the same week.</li>
             <li>The hallway track (unscheduled conversations) is often more valuable than the sessions. The people in the hallway are the ones building the things.</li>
             <li>Attending a conference is a commitment signal — it tells your team and your employer you&rsquo;re invested in staying current.</li>
-            <li>If you can only attend one conference per year, Clarke recommends KubeCon + CNCFCon for anyone in cloud, DevOps, or platform engineering roles.</li>
+            <li>If you can only attend one conference per year, Clarke recommends KubeCon + CloudNativeCon and its co-located events for anyone in cloud, DevOps, or platform engineering roles.</li>
           </ul>
 
           {/* Coming Soon */}

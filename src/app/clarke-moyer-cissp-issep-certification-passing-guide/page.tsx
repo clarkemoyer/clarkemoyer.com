@@ -126,15 +126,30 @@ export default function CISSPISSEPGuidePage() {
           </div>
 
           <h2>The ISSEP Domains</h2>
-          <p>The ISSEP exam covers four primary domains:</p>
+          <p>
+            ISC2 updated the ISSEP exam outline on August 1, 2025. The exam now covers five domains (see
+            the{' '}
+            <a
+              href="https://www.isc2.org/certifications/issep/issep-certification-exam-outline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ISC2 ISSEP exam outline
+            </a>
+            ):
+          </p>
           <ol>
-            <li><strong>Systems Security Engineering (SSE)</strong> — The core. SSE process, SSE-CMM, applying security across the system lifecycle.</li>
-            <li><strong>Certification &amp; Accreditation / RMF</strong> — The Risk Management Framework, C&amp;A processes, NIST SP 800-series integration.</li>
-            <li><strong>Technical Management</strong> — Engineering management, project management for security engineering efforts.</li>
-            <li><strong>U.S. Government Information Assurance Regulations</strong> — FISMA, DIACAP/RMF history, relevant legislation.</li>
+            <li><strong>Systems Security Engineering Foundations</strong> — Systems security engineering principles and processes applied across the system lifecycle.</li>
+            <li><strong>Risk Management</strong> — The Risk Management Framework and NIST SP 800-series integration.</li>
+            <li><strong>Security Planning and Engineering</strong> — Requirements, architecture and secure design.</li>
+            <li><strong>Systems Security Implementation, Verification and Validation</strong> — Building the design and proving the controls work.</li>
+            <li><strong>Secure Operations, Change Management and Disposal</strong> — Keeping the system secure through operations, change and retirement.</li>
           </ol>
           <p>
-            If you work in DoD or federal IA, domains 2 and 4 will be very familiar. Domain 1 is where most
+            When I sat the exam in 2019 the outline was organized differently, around SSE, certification and
+            accreditation, technical management and U.S. government IA regulations, so check older study
+            material against the current outline. If you work in DoD or federal IA, the risk management
+            domain will be very familiar. The engineering foundations and design domains are where most
             candidates need to focus their study time.
           </p>
 

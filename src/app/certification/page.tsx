@@ -217,7 +217,7 @@ export default function CertificationGuidesPage() {
             Security &amp; Management Certifications
           </h2>
           <p className="not-prose text-sm text-gray-500 mb-6">
-            DoD 8570 IAM III qualified certifications — CISSP, CISSP-ISSEP, PMP, and SAFe SPC.
+            Former DoD 8570 IAM III qualifiers (DoD 8140 replaced 8570 in 2023) — CISSP, CISSP-ISSEP, PMP, and SAFe SPC.
           </p>
 
           <div className="not-prose bg-blue-50 border border-blue-200 rounded-lg p-6 hover:shadow-lg transition-shadow mb-4">
@@ -272,7 +272,7 @@ export default function CertificationGuidesPage() {
               SAFe SPC Certification Passing Guide
             </h2>
             <p className="text-blue-800 mb-4">
-              SAFe Program Consultant — the 4-day instructor-led path to leading enterprise
+              SAFe Practice Consultant (formerly Program Consultant) — the 4-day instructor-led path to leading enterprise
               Lean-Agile transformations. Earned October 2020.
             </p>
             <Link
@@ -323,8 +323,8 @@ export default function CertificationGuidesPage() {
                   </span>
                 </div>
                 <p className="text-gray-700 mb-4">
-                  Updated for SY0-801 (V8, Nov 2026) vs SY0-701 (retires June 2027). DoD 8570 IAT
-                  Level II baseline qualifier. Earned November 2008. See CISSP guide for the
+                  Updated for SY0-801 (V8, Nov 2026) vs SY0-701 (retires June 2027). Approved for many DoD 8140 work
+                  roles (formerly the 8570 IAT Level II baseline). Earned November 2008. See CISSP guide for the
                   recommended security track.
                 </p>
                 <Link
@@ -349,7 +349,8 @@ export default function CertificationGuidesPage() {
                   </span>
                 </div>
                 <p className="text-gray-700 mb-4">
-                  DoD 8570 IAT Level I baseline qualifier. Earned October 2008. Solid networking
+                  Approved for DoD 8140 work roles such as System Administrator (formerly 8570 IAT
+                  Level I). Earned October 2008. Solid networking
                   foundation but superseded by CISSP for career leverage.
                 </p>
                 <Link
@@ -372,7 +373,8 @@ export default function CertificationGuidesPage() {
                   </span>
                 </div>
                 <p className="text-gray-700 mb-4">
-                  DoD 8570 IAT Level I baseline qualifier. Earned August 2008. Hardware and OS
+                  Approved for DoD 8140 work roles such as Technical Support Specialist (formerly
+                  8570 IAT Level I). Earned August 2008. Hardware and OS
                   fundamentals — a common career starting point. Updated for the current 220-1201
                   and 220-1202 exams.
                 </p>
@@ -415,7 +417,7 @@ export default function CertificationGuidesPage() {
             VMware Certifications
           </h2>
           <p className="not-prose text-sm text-gray-500 mb-3">
-            DoD 8570 Computing Environment certifications — VMware data center virtualization and
+            Former DoD 8570 Computing Environment certifications — VMware data center virtualization and
             cloud management credentials.
           </p>
           <p className="not-prose text-gray-600 mb-6">
