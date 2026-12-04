@@ -39,10 +39,10 @@ test.describe('Education section', () => {
     expect(body).toContain('Maryland')
   })
 
-  test('Smeal DBA page has IN PROGRESS indicator and TABS', async ({ page }) => {
+  test('Smeal DBA page shows the completed degree and TABS', async ({ page }) => {
     await page.goto('/education/smeal-dba/')
     const body = await page.locator('body').innerText()
-    expect(body.toLowerCase()).toMatch(/in progress/i)
+    expect(body.toLowerCase()).toContain('august 15, 2026')
     expect(body.toLowerCase()).toContain('penn state')
     expect(body.toLowerCase()).toContain('tabs')
     expect(body.toLowerCase()).toContain('technologyadoptionbarriers.org')

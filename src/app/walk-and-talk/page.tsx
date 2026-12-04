@@ -187,10 +187,10 @@ export default function WalkAndTalkPage() {
               <Link href="/tabs/" className="underline hover:text-blue-700 font-semibold">
                 TABS (Technology Adoption Barriers Survey)
               </Link>{' '}
-              research platform and is completing a{' '}
+              research platform and earned his{' '}
               <strong>Doctor of Business Administration</strong> at Penn State&rsquo;s Smeal College
-              of Business. Walk and Talk is time with someone actively researching the problems
-              you&rsquo;re trying to solve.
+              of Business in 2026. Walk and Talk is time with someone actively researching the
+              problems you&rsquo;re trying to solve.
             </p>
           </div>
 

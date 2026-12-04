@@ -5,7 +5,7 @@ import ConsultCta from '@/components/ConsultCta';
 export const metadata: Metadata = {
   alternates: { canonical: '/education/' },
   title: 'Education',
-  description: "Clarke Moyer's education: Penn State Smeal eDBA (in progress), WGU BS-IT and MBA-ITM, a UMUC graduate certificate and a Cochise College AAS.",
+  description: "Clarke Moyer's education: Penn State Smeal DBA (2026), WGU BS-IT and MBA-ITM, a UMUC graduate certificate and a Cochise College AAS.",
   openGraph: {
     title: 'Education | Clarke Moyer',
     description: "Clarke Moyer's academic journey from electronics fundamentals to doctoral research.",
@@ -47,9 +47,8 @@ const degrees = [
     href: '/education/smeal-dba/',
     institution: 'Penn State Smeal College of Business',
     credential: 'Executive DBA (eDBA)',
-    year: 'In Progress',
-    description: 'Doctoral research on technology adoption barriers — TABS platform at technologyadoptionbarriers.org.',
-    inProgress: true,
+    year: '2026',
+    description: 'Doctoral research on technology adoption barriers — TABS platform at technologyadoptionbarriers.org. Conferred August 2026.',
   },
 ];
 
@@ -84,11 +83,7 @@ export default function EducationPage() {
                     <h2 className="text-xl font-bold text-gray-900">{d.credential}</h2>
                   </div>
                   <div className="shrink-0">
-                    {d.inProgress ? (
-                      <span className="inline-block bg-amber-500 text-white text-xs font-bold tracking-wider px-3 py-1 rounded-full">IN PROGRESS</span>
-                    ) : (
-                      <span className="inline-block bg-green-700 text-white text-xs font-bold tracking-wider px-3 py-1 rounded">{d.year}</span>
-                    )}
+                    <span className="inline-block bg-green-700 text-white text-xs font-bold tracking-wider px-3 py-1 rounded">{d.year}</span>
                   </div>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed mb-4">{d.description}</p>

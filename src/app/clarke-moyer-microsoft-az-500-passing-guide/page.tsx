@@ -72,7 +72,7 @@ export default function AZ500GuidePage() {
             <p className="text-blue-800">
               AZ-500 (Microsoft Azure Security Technologies) is an Associate-level Azure certification for security
               engineers who implement security controls, maintain security posture, and manage identity and access.
-              Clarke holds this certification and maintains it as the Azure security landscape evolves. This is one
+              Clarke earned this certification in June 2020. This is one
               of the highest-value Azure certifications for anyone in a cloud security or DevSecOps role.
             </p>
           </div>

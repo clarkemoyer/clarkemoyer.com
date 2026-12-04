@@ -167,8 +167,8 @@ export default function ProfessionalDevelopmentPage() {
           </h2>
 
           <p className="text-gray-700 mt-4 mb-6">
-            Clarke is pursuing a Doctor of Business Administration (eDBA) at Penn State&rsquo;s Smeal
-            College of Business. The program includes in-person residencies in State College, PA &mdash;
+            Clarke earned a Doctor of Business Administration (eDBA) at Penn State&rsquo;s Smeal
+            College of Business in August 2026. The program included in-person residencies in State College, PA &mdash;
             intensive multi-day sessions combining coursework, research, and executive peer engagement.
           </p>
 
@@ -335,8 +335,8 @@ export default function ProfessionalDevelopmentPage() {
             <div className="bg-amber-50 border-l-4 border-amber-400 rounded-r-lg p-4">
               <p className="font-semibold text-amber-900 text-sm">Microsoft: 70-410 Installing &amp; Configuring Windows Server 2012</p>
               <p className="text-amber-700 text-xs mt-1">March 26, 2015</p>
-              <p className="text-amber-700 text-xs mt-1">This training directly preceded Clarke&rsquo;s{' '}
-                <Link href="/clarke-moyer-mcp-passing-guide/" className="text-blue-600 hover:underline">MCP certification</Link>.
+              <p className="text-amber-700 text-xs mt-1">Windows Server training that built on Clarke&rsquo;s earlier{' '}
+                <Link href="/clarke-moyer-mcp-passing-guide/" className="text-blue-600 hover:underline">MCP certification</Link> (2009).
               </p>
             </div>
             <div className="bg-amber-50 border-l-4 border-amber-400 rounded-r-lg p-4">
