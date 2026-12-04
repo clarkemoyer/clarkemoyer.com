@@ -58,11 +58,12 @@ export default function ProfessionalDevelopmentPage() {
 
             {/* Smeal AI Day */}
             <div className="bg-purple-50 border-l-4 border-purple-500 p-5 rounded">
-              <p className="font-bold text-purple-900 text-lg mb-1">Smeal AI Day</p>
-              <p className="text-sm text-purple-700 mb-1">Q1 2026 &mdash; Penn State University</p>
+              <p className="font-bold text-purple-900 text-lg mb-1">Dan and Robyn Ives AI Innovation Day (Smeal AI Day)</p>
+              <p className="text-sm text-purple-700 mb-1">March 19, 2026 &mdash; Smeal College of Business, University Park, PA</p>
               <p className="text-purple-800 text-sm">
-                Active preparation and presentation. Clarke is participating in Smeal&rsquo;s AI Day as part
-                of his eDBA program engagement.
+                Clarke led a student session representing the Penn State Applied Research Laboratory, presenting on
+                technology adoption barriers and the{' '}
+                <Link href="/tabs/" className="underline">TABS research initiative</Link>.
               </p>
             </div>
 

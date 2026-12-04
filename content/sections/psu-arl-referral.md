@@ -8,6 +8,6 @@ The best way to start a referral with me is to connect on Linkedin and then send
 
 [CONNECT WITH ME ON LINKEDIN](https://www.linkedin.com/in/clarkemoyer/)
 
-As ARL PI/PM I am currently hiring in multiple labor categories and locations. There is a specific focus on DevSecOps, CI/CD, Cyber security, and Logistics in the San Diego area.  You can directly apply for these jobs on the PSU-ARL Careers page without a referral.
+As Department Head for Cloud Technology Advancement at ARL, I am currently hiring in multiple labor categories. The main focus is DevSecOps, CI/CD and cybersecurity, with Penn State's main campus in State College, PA as the primary location. You can apply directly for these jobs on the Penn State careers page without a referral.
 
-[APPLY TO THE ARL DEVSECOPS PROGRAM](https://psu.wd1.myworkdayjobs.com/PSU_Staff?q=ARL&locations=b0858b72065c0154f935e400c501ef12)
+[APPLY TO ARL DEVSECOPS JOBS](https://psu.wd1.myworkdayjobs.com/PSU_Staff?q=ARL%20DevSecOps)
