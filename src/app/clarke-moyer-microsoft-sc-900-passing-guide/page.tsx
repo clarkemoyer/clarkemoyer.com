@@ -57,10 +57,10 @@ export default function SC900GuidePage() {
           </div>
 
           <div className="not-prose bg-amber-50 border-l-4 border-amber-500 p-5 mb-8">
-            <p className="font-bold text-amber-900">📋 A Note on Clarke&rsquo;s Version</p>
+            <p className="font-bold text-amber-900">📋 A Note on Where to Start</p>
             <p className="text-amber-800 text-sm mt-1">
-              Clarke completed an earlier version of this certification when it was more heavily focused on
-              Azure and Microsoft 365 security fundamentals. The exam has since evolved. If you&rsquo;re deciding
+              Clarke hasn&rsquo;t taken SC-900 yet. It&rsquo;s on his list, and this guide applies the same method he
+              used for his other certifications. If you&rsquo;re deciding
               where to start in the Microsoft certification track, Clarke now recommends beginning with the{' '}
               <Link href="/clarke-moyer-microsoft-ai-900-passing-guide" className="underline font-semibold">AI-901 (Azure AI Fundamentals, formerly AI-900)</Link>{' '}
               as it better reflects where enterprise and DoD environments are heading. SC-900 remains a solid
