@@ -27,7 +27,8 @@ const readiness = [
   },
 ]
 
-function TextClarke({ dark = false }: { dark?: boolean }) {
+function TextClarke({ placement }: { placement: 'hero' | 'offer' }) {
+  const dark = placement === 'hero'
   const color = dark
     ? 'bg-white text-slate-950 hover:bg-sky-100'
     : 'bg-slate-900 text-white hover:bg-slate-800'
@@ -35,6 +36,7 @@ function TextClarke({ dark = false }: { dark?: boolean }) {
     <>
       <a
         href={SMS_HREF}
+        data-readiness-cta={placement}
         className={`inline-flex min-h-12 items-center rounded-lg px-5 py-3 font-bold focus-visible:outline-2 focus-visible:outline-offset-4 ${color}`}
       >
         Text Clarke about your rollout
@@ -69,7 +71,7 @@ export default function ReadinessLandingPage() {
             Four one-hour sessions. $3,000 total, with $750 to book the first hour.
           </p>
           <div className="mt-6">
-            <TextClarke dark />
+            <TextClarke placement="hero" />
           </div>
         </div>
       </section>
@@ -130,7 +132,7 @@ export default function ReadinessLandingPage() {
             Text me the decision you’re facing, without confidential details. I’ll ask a few
             questions to see if it’s a fit and explain payment and booking before you commit.
           </p>
-          <TextClarke />
+          <TextClarke placement="offer" />
           <p className="mt-5 text-sm text-slate-700">
             <Link href="/walk-and-talk/" className="underline">
               More about the Walk and Talk format

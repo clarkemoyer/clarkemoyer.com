@@ -17,9 +17,11 @@ function setConsent(analytics: boolean | null) {
 
 const realDateTimeFormat = Intl.DateTimeFormat
 function setTimeZone(timeZone: string) {
-  jest.spyOn(Intl, 'DateTimeFormat').mockImplementation(
-    () => ({ resolvedOptions: () => ({ timeZone }) }) as unknown as Intl.DateTimeFormat
-  )
+  jest
+    .spyOn(Intl, 'DateTimeFormat')
+    .mockImplementation(
+      () => ({ resolvedOptions: () => ({ timeZone }) }) as unknown as Intl.DateTimeFormat
+    )
 }
 
 afterEach(() => {
@@ -57,6 +59,42 @@ describe('classifyLink', () => {
     expect(sms?.params.contact_method).toBe('sms')
     expect(JSON.stringify(sms)).not.toContain('5202228104')
     expect(JSON.stringify(sms)).not.toContain('222-8104')
+  })
+
+  it.each(['hero', 'offer'])(
+    'tags the readiness %s SMS click without contact details',
+    (placement) => {
+      const evt = classifyLink(
+        'sms:+15551234567?body=example',
+        '/clarkemoyer.com/walk-and-talk/readiness/',
+        'Text (555) 123-4567',
+        'https://clarkemoyer.com',
+        placement
+      )
+      expect(evt?.event).toBe('contact_click')
+      expect(evt?.params).toMatchObject({
+        link_url: 'sms:',
+        link_text: 'sms',
+        contact_method: 'sms',
+        cta_destination: `walk_and_talk_readiness_${placement}`,
+      })
+      expect(JSON.stringify(evt)).not.toMatch(/555|example/)
+    }
+  )
+
+  it('ignores unrecognized placements and never tags other pages or protocols', () => {
+    const origin = 'https://clarkemoyer.com'
+    const route = '/walk-and-talk/readiness/'
+    for (const [href, path, placement] of [
+      ['sms:+15551234567', route, 'unknown'],
+      ['sms:+15551234567', '/contact/', 'hero'],
+      ['mailto:example@example.com', route, 'hero'],
+      ['sms:+15551234567', route, undefined],
+    ] as const) {
+      expect(
+        classifyLink(href, path, '', origin, placement)?.params.cta_destination
+      ).toBeUndefined()
+    }
   })
 
   it('tracks LinkedIn profile links as contact', () => {
@@ -180,6 +218,35 @@ describe('ConversionTracker', () => {
     expect((window.dataLayer as Array<Record<string, string>>)[0].event).toBe(
       'walk_and_talk_booking_click'
     )
+  })
+
+  it.each([true, false])('respects consent for readiness clicks: %s', (allowed) => {
+    const original = window.location.pathname
+    window.history.replaceState({}, '', '/walk-and-talk/readiness/')
+    try {
+      setConsent(allowed)
+      const { getByText } = render(
+        <>
+          <ConversionTracker />
+          <a href="sms:+15551234567" data-readiness-cta="hero" onClick={(e) => e.preventDefault()}>
+            Text about the rollout
+          </a>
+        </>
+      )
+      fireEvent.click(getByText('Text about the rollout'))
+      if (allowed) {
+        expect(window.dataLayer).toHaveLength(1)
+        expect(window.dataLayer?.[0]).toMatchObject({
+          event: 'contact_click',
+          contact_method: 'sms',
+          cta_destination: 'walk_and_talk_readiness_hero',
+        })
+      } else {
+        expect(window.dataLayer).toEqual([])
+      }
+    } finally {
+      window.history.replaceState({}, '', original)
+    }
   })
 
   it('pushes nothing on click without consent', () => {

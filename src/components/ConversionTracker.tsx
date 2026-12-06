@@ -20,7 +20,8 @@ export default function ConversionTracker() {
         link.getAttribute('href') ?? '',
         window.location.pathname,
         link.textContent ?? '',
-        window.location.origin
+        window.location.origin,
+        link.dataset.readinessCta
       )
       if (evt) trackEvent(evt)
     }

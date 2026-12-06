@@ -58,7 +58,8 @@ export function classifyLink(
   href: string,
   pagePath: string,
   linkText = '',
-  origin = 'https://clarkemoyer.com'
+  origin = 'https://clarkemoyer.com',
+  landingCtaPlacement?: string
 ): TrackedEvent | null {
   if (!href) return null
   let url: URL
@@ -79,9 +80,21 @@ export function classifyLink(
     // GA4 must not receive contact details: the address can be in the URL and
     // in the visible link text, so neither is sent.
     const method = protocol.replace(':', '')
+    const isReadinessCta =
+      protocol === 'sms:' &&
+      normalizePath(pagePath) === '/walk-and-talk/readiness' &&
+      (landingCtaPlacement === 'hero' || landingCtaPlacement === 'offer')
     return {
       event: 'contact_click',
-      params: { ...base, link_url: protocol, link_text: method, contact_method: method },
+      params: {
+        ...base,
+        link_url: protocol,
+        link_text: method,
+        contact_method: method,
+        ...(isReadinessCta
+          ? { cta_destination: `walk_and_talk_readiness_${landingCtaPlacement}` }
+          : {}),
+      },
     }
   }
   if (protocol !== 'http:' && protocol !== 'https:') return null
