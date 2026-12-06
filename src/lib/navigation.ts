@@ -14,6 +14,7 @@ export type NavLink = {
 // so it is a top-level featured link rather than a child of a dropdown.
 export const navLinks: NavLink[] = [
   { id: 'walk-and-talk', href: '/walk-and-talk/', label: 'WALK AND TALK', featured: true },
+  { id: 'pricing', href: '/pricing/', label: 'PRICING' },
   {
     id: 'education',
     label: 'EDUCATION',
