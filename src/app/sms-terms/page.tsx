@@ -1,7 +1,8 @@
+import SmsLink from '@/components/SmsLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
-import { SMS_HREF, TEXT_NUMBER_DISPLAY, CONTACT_EMAIL } from '@/lib/contact'
+import { TEXT_NUMBER_DISPLAY, CONTACT_EMAIL } from '@/lib/contact'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/sms-terms/' },
@@ -43,8 +44,8 @@ export default function SmsTermsPage() {
         <div className="max-w-3xl mx-auto px-4 prose prose-lg">
           <h2>Who sends the messages</h2>
           <p>
-            Texts to and from <a href={SMS_HREF}>{TEXT_NUMBER_DISPLAY}</a> are sent by Clarke Moyer
-            (Moyer Management).
+            Texts to and from <SmsLink draft="smsSupport">{TEXT_NUMBER_DISPLAY}</SmsLink> are sent
+            by Clarke Moyer (Moyer Management).
           </p>
 
           <h2>What the messages are about</h2>

@@ -1,6 +1,7 @@
+import SmsLink from '@/components/SmsLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SPEAKING_SMS_HREF, TEXT_NUMBER_DISPLAY } from '@/lib/contact'
+import { TEXT_NUMBER_DISPLAY } from '@/lib/contact'
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 
 const description =
@@ -34,17 +35,17 @@ export default function SpeakingPage() {
             Clarke Moyer speaks with leaders about what gets in the way of technology adoption, from
             legacy integrations and data access to how teams take ownership after launch.
           </p>
-          <a
+          <SmsLink
             className="inline-flex min-h-12 items-center rounded-lg bg-white px-5 py-3 font-bold text-gray-900 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4"
-            href={SPEAKING_SMS_HREF}
+            draft="speaking"
           >
             Text Clarke about speaking
-          </a>
+          </SmsLink>
           <p className="mt-4 text-sm text-gray-300">
             Text{' '}
-            <a className="font-semibold underline" href={SPEAKING_SMS_HREF}>
+            <SmsLink className="font-semibold underline" draft="speaking">
               {TEXT_NUMBER_DISPLAY}
-            </a>{' '}
+            </SmsLink>{' '}
             with your event, date, and audience. If your app opens a blank message, add those
             details yourself.
           </p>

@@ -1,11 +1,8 @@
+import SmsLink from '@/components/SmsLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { walkAndTalkServiceSchema, breadcrumbSchema, SchemaScript } from '@/lib/schema'
-import {
-  NONPROFIT_WALK_AND_TALK_SMS_HREF,
-  TEXT_NUMBER_DISPLAY,
-  WALK_AND_TALK_SMS_HREF,
-} from '@/lib/contact'
+import { TEXT_NUMBER_DISPLAY } from '@/lib/contact'
 
 const DESCRIPTION =
   'Walk and Talk with Clarke Moyer: technology consulting as a phone call on a walk. No laptops, no slides. Four hours for $3,000, starting with one hour. Text Clarke to start.'
@@ -78,12 +75,12 @@ function TextClarkeButton({ dark = false, large = false }: { dark?: boolean; lar
     : 'bg-white text-gray-900 hover:bg-gray-100'
   const size = large ? 'px-12 py-5 text-xl' : 'px-8 py-4 text-lg'
   return (
-    <a
-      href={WALK_AND_TALK_SMS_HREF}
+    <SmsLink
+      draft="walkAndTalk"
       className={`inline-block rounded font-bold transition-colors ${tone} ${size}`}
     >
       Text Clarke Moyer
-    </a>
+    </SmsLink>
   )
 }
 
@@ -128,9 +125,9 @@ export default function WalkAndTalkPage() {
           <TextClarkeButton />
           <p className="text-gray-300 mt-4 text-lg">
             or text{' '}
-            <a href={WALK_AND_TALK_SMS_HREF} className="underline font-semibold text-white">
+            <SmsLink draft="walkAndTalk" className="underline font-semibold text-white">
               {TEXT_NUMBER_DISPLAY}
-            </a>
+            </SmsLink>
           </p>
           <SmsNotice dark />
         </div>
@@ -281,12 +278,12 @@ export default function WalkAndTalkPage() {
               start at freeforcharity.org.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href={NONPROFIT_WALK_AND_TALK_SMS_HREF}
+              <SmsLink
+                draft="nonprofit"
                 className="inline-block text-center bg-green-700 hover:bg-green-800 text-white font-semibold px-6 py-3 rounded transition-colors"
               >
                 Text Clarke Moyer
-              </a>
+              </SmsLink>
               <a
                 href="https://freeforcharity.org"
                 target="_blank"
@@ -313,9 +310,9 @@ export default function WalkAndTalkPage() {
           </p>
           <TextClarkeButton large />
           <p className="text-gray-300 mt-4">
-            <a href={WALK_AND_TALK_SMS_HREF} className="underline">
+            <SmsLink draft="walkAndTalk" className="underline">
               {TEXT_NUMBER_DISPLAY}
-            </a>
+            </SmsLink>
           </p>
           <SmsNotice dark />
         </div>

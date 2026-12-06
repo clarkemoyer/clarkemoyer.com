@@ -1,7 +1,8 @@
+import SmsLink from '@/components/SmsLink'
 import Link from 'next/link'
 import CookiePreferencesButton from '@/components/cookie-preferences-button'
 import { groupChildren, navLinks, type NavChild } from '@/lib/navigation'
-import { SMS_HREF, TEXT_NUMBER_DISPLAY as PHONE_DISPLAY } from '@/lib/contact'
+import { TEXT_NUMBER_DISPLAY as PHONE_DISPLAY } from '@/lib/contact'
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/clarkemoyer'
 
@@ -112,13 +113,13 @@ export default function SiteFooter() {
           </p>
           <ul className="mt-5 space-y-3 text-sm">
             <li>
-              <a
-                href={SMS_HREF}
-                className="inline-flex items-center gap-2 text-gray-200 hover:text-white hover:underline"
-              >
+              <SmsLink className="inline-flex items-center gap-2 text-gray-200 hover:text-white hover:underline">
                 <ChatIcon />
                 Text {PHONE_DISPLAY}
-              </a>
+              </SmsLink>
+              <p className="mt-1 text-xs text-gray-400">
+                If your messaging app opens a blank message, type a short note about what you need.
+              </p>
             </li>
             <li>
               <a
