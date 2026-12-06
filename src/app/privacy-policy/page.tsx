@@ -1,3 +1,5 @@
+import { TEXT_NUMBER_DISPLAY } from '@/lib/contact'
+import SmsLink from '@/components/SmsLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import CookiePreferencesButton from '@/components/cookie-preferences-button'
@@ -364,9 +366,9 @@ export default function PrivacyPolicy() {
                 LinkedIn
               </a>{' '}
               or text{' '}
-              <a href="sms:+15202228104" className="text-blue-600 hover:underline">
-                (520) 222-8104
-              </a>
+              <SmsLink draft="privacy" className="text-blue-600 hover:underline">
+                {TEXT_NUMBER_DISPLAY}
+              </SmsLink>
               .
             </p>
           </section>

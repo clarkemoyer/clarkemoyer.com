@@ -2,6 +2,7 @@ import React from 'react'
 import { render, fireEvent } from '@testing-library/react'
 import ConversionTracker from '../../src/components/ConversionTracker'
 import { classifyLink, trackEvent } from '../../src/lib/analytics'
+import { smsDraftHref } from '../../src/lib/contact'
 
 const BOOK =
   'https://outlook.office.com/bookwithme/user/abc@moyermanagement.com/meetingtype/iidM9O3-JkOFO5c_F3ZpVg2?anonymous'
@@ -17,9 +18,11 @@ function setConsent(analytics: boolean | null) {
 
 const realDateTimeFormat = Intl.DateTimeFormat
 function setTimeZone(timeZone: string) {
-  jest.spyOn(Intl, 'DateTimeFormat').mockImplementation(
-    () => ({ resolvedOptions: () => ({ timeZone }) }) as unknown as Intl.DateTimeFormat
-  )
+  jest
+    .spyOn(Intl, 'DateTimeFormat')
+    .mockImplementation(
+      () => ({ resolvedOptions: () => ({ timeZone }) }) as unknown as Intl.DateTimeFormat
+    )
 }
 
 afterEach(() => {
@@ -58,6 +61,20 @@ describe('classifyLink', () => {
     expect(JSON.stringify(sms)).not.toContain('5202228104')
     expect(JSON.stringify(sms)).not.toContain('222-8104')
   })
+
+  it.each([false, true])(
+    'keeps SMS draft text out of tracking on either platform (%s)',
+    (appleMobile) => {
+      const evt = classifyLink(smsDraftHref('walkAndTalk', appleMobile), '/pricing/', 'Text Clarke')
+      expect(evt?.event).toBe('contact_click')
+      expect(evt?.params).toMatchObject({
+        contact_method: 'sms',
+        link_url: 'sms:',
+        link_text: 'sms',
+      })
+      expect(JSON.stringify(evt)).not.toMatch(/body=|5202228104|rollout/)
+    }
+  )
 
   it('tracks LinkedIn profile links as contact', () => {
     expect(

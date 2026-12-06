@@ -1,6 +1,7 @@
+import SmsLink from '@/components/SmsLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SMS_HREF, TEXT_NUMBER_DISPLAY } from '@/lib/contact'
+import { TEXT_NUMBER_DISPLAY } from '@/lib/contact'
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 
 const description =
@@ -92,12 +93,12 @@ export default function PricingPage() {
             Tell me what you’re working on. I’ll ask a few questions to see if Walk and Talk is a
             fit before you book.
           </p>
-          <a
-            href={SMS_HREF}
+          <SmsLink
+            draft="walkAndTalk"
             className="inline-flex min-h-11 items-center rounded-lg bg-gray-900 px-5 py-3 font-semibold text-white hover:bg-gray-700"
           >
             Text Clarke at {TEXT_NUMBER_DISPLAY}
-          </a>
+          </SmsLink>
           <p className="mt-3 text-xs text-gray-600">
             Message and data rates may apply. Reply STOP to opt out, HELP for help.{' '}
             <Link href="/sms-terms/" className="underline">
