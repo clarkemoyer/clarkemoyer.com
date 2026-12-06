@@ -187,10 +187,9 @@ export default function WalkAndTalkPage() {
               <Link href="/tabs/" className="underline hover:text-blue-700 font-semibold">
                 TABS (Technology Adoption Barriers Survey)
               </Link>{' '}
-              research platform and earned his{' '}
-              <strong>Doctor of Business Administration</strong> at Penn State&rsquo;s Smeal College
-              of Business in 2026. Walk and Talk is time with someone actively researching the
-              problems you&rsquo;re trying to solve.
+              research platform and earned his <strong>Doctor of Business Administration</strong> at
+              Penn State&rsquo;s Smeal College of Business in 2026. Walk and Talk is time with
+              someone actively researching the problems you&rsquo;re trying to solve.
             </p>
           </div>
 
@@ -210,7 +209,14 @@ export default function WalkAndTalkPage() {
       {/* ── Pricing ── */}
       <section className="bg-gray-50 py-16">
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10">Pricing</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Pricing</h2>
+          <p className="mb-8 text-gray-700">
+            Walk and Talk is my only paid product.{' '}
+            <Link href="/pricing/" className="font-medium underline">
+              See pricing and what’s included
+            </Link>
+            .
+          </p>
 
           <div className="bg-gray-900 border border-gray-700 rounded-xl p-8 shadow-sm text-white mb-6">
             <h3 className="text-2xl font-bold mb-2">Four hours of Walk and Talk</h3>
@@ -238,7 +244,7 @@ export default function WalkAndTalkPage() {
             Sessions run Mon–Fri, at 1:30 PM ET (lunch) or 5:30 PM ET (after hours), one of each a
             day.
           </p>
-          <p className="text-gray-600 text-sm leading-relaxed">
+          <p id="online-booking" className="scroll-mt-32 text-gray-600 text-sm leading-relaxed">
             Would rather pick a time online?{' '}
             <a
               href={BOOK_FIRST_HOUR}
