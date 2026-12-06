@@ -82,6 +82,7 @@ export const navLinks: NavLink[] = [
     children: [
       { id: 'about-who-i-am', href: '/who-i-am/', label: 'WHO I AM' },
       { id: 'about-resume', href: '/resume/', label: 'RESUME' },
+      { id: 'about-speaking', href: '/speaking/', label: 'SPEAKING' },
       { id: 'about-family', href: '/family/', label: 'FAMILY' },
       {
         id: 'about-psu-arl-referral',

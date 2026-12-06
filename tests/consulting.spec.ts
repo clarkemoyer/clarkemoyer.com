@@ -19,7 +19,10 @@ test.describe('Walk and Talk consulting page', () => {
   test('primary call to action texts Clarke', async ({ page }) => {
     const cta = page.locator('a[href^="sms:"]', { hasText: 'Text Clarke Moyer' }).first()
     await expect(cta).toBeVisible()
-    await expect(cta).toHaveAttribute('href', /^sms:\+1\d{10}$/)
+    await expect(cta).toHaveAttribute('href', /^sms:\+1\d{10}\?body=/)
+    expect(new URL((await cta.getAttribute('href')) ?? '').searchParams.get('body')).toContain(
+      'Walk and Talk'
+    )
   })
 
   test('links to the SMS terms', async ({ page }) => {

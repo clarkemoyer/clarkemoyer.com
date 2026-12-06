@@ -86,6 +86,13 @@ export default function ContactPage() {
               >
                 Text {TEXT_NUMBER_DISPLAY} →
               </a>
+              <p className="mt-4 text-sm text-gray-700">
+                Planning an event?{' '}
+                <Link href="/speaking/" className="font-medium underline">
+                  See speaking engagements
+                </Link>
+                .
+              </p>
             </div>
           </div>
 

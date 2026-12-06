@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SMS_HREF, TEXT_NUMBER_DISPLAY } from '@/lib/contact'
+import { TEXT_NUMBER_DISPLAY, WALK_AND_TALK_SMS_HREF } from '@/lib/contact'
 import { breadcrumbSchema, SchemaScript } from '@/lib/schema'
 
 const description =
@@ -93,7 +93,7 @@ export default function PricingPage() {
             fit before you book.
           </p>
           <a
-            href={SMS_HREF}
+            href={WALK_AND_TALK_SMS_HREF}
             className="inline-flex min-h-11 items-center rounded-lg bg-gray-900 px-5 py-3 font-semibold text-white hover:bg-gray-700"
           >
             Text Clarke at {TEXT_NUMBER_DISPLAY}

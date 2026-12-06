@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { walkAndTalkServiceSchema, breadcrumbSchema, SchemaScript } from '@/lib/schema'
-import { SMS_HREF, TEXT_NUMBER_DISPLAY, CONTACT_EMAIL } from '@/lib/contact'
+import {
+  NONPROFIT_WALK_AND_TALK_SMS_HREF,
+  TEXT_NUMBER_DISPLAY,
+  WALK_AND_TALK_SMS_HREF,
+} from '@/lib/contact'
 
 const DESCRIPTION =
   'Walk and Talk with Clarke Moyer: technology consulting as a phone call on a walk. No laptops, no slides. Four hours for $3,000, starting with one hour. Text Clarke to start.'
@@ -75,7 +79,7 @@ function TextClarkeButton({ dark = false, large = false }: { dark?: boolean; lar
   const size = large ? 'px-12 py-5 text-xl' : 'px-8 py-4 text-lg'
   return (
     <a
-      href={SMS_HREF}
+      href={WALK_AND_TALK_SMS_HREF}
       className={`inline-block rounded font-bold transition-colors ${tone} ${size}`}
     >
       Text Clarke Moyer
@@ -124,7 +128,7 @@ export default function WalkAndTalkPage() {
           <TextClarkeButton />
           <p className="text-gray-300 mt-4 text-lg">
             or text{' '}
-            <a href={SMS_HREF} className="underline font-semibold text-white">
+            <a href={WALK_AND_TALK_SMS_HREF} className="underline font-semibold text-white">
               {TEXT_NUMBER_DISPLAY}
             </a>
           </p>
@@ -278,7 +282,7 @@ export default function WalkAndTalkPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={SMS_HREF}
+                href={NONPROFIT_WALK_AND_TALK_SMS_HREF}
                 className="inline-block text-center bg-green-700 hover:bg-green-800 text-white font-semibold px-6 py-3 rounded transition-colors"
               >
                 Text Clarke Moyer
@@ -296,47 +300,6 @@ export default function WalkAndTalkPage() {
         </div>
       </section>
 
-      {/* ── Speaking Engagements ── */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Speaking Engagements</h2>
-          <p className="text-gray-700 text-lg mb-6">
-            Clarke is available for keynote presentations and sessions at industry events and
-            executive retreats.
-          </p>
-          <p className="text-gray-700 font-semibold mb-3">Preferred formats:</p>
-          <ul className="space-y-2 mb-6 text-gray-700">
-            <li className="flex items-start gap-2">
-              <span className="text-gray-400 mt-1">•</span>Industry conference keynotes and breakout
-              sessions
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-gray-400 mt-1">•</span>Company and executive offsite retreats
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-gray-400 mt-1">•</span>Leadership team workshops
-            </li>
-          </ul>
-          <p className="text-gray-600 mb-8 leading-relaxed">
-            <strong>A note on retreats:</strong> Clarke&rsquo;s preference is to work with
-            leadership teams he has an existing relationship with. If your team has done a Walk and
-            Talk session, a retreat engagement is a natural next step.
-          </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-block bg-gray-900 hover:bg-gray-700 text-white font-semibold px-6 py-3 rounded transition-colors"
-          >
-            Inquire About Speaking →
-          </a>
-          <p className="text-gray-500 text-sm mt-4">
-            Have questions first?{' '}
-            <Link href="/contact/" className="text-gray-700 underline hover:text-gray-900">
-              Contact Clarke →
-            </Link>
-          </p>
-        </div>
-      </section>
-
       {/* ── Bottom CTA ── */}
       <section className="bg-gray-900 py-24 px-4 text-center text-white">
         <div className="max-w-2xl mx-auto">
@@ -350,7 +313,7 @@ export default function WalkAndTalkPage() {
           </p>
           <TextClarkeButton large />
           <p className="text-gray-300 mt-4">
-            <a href={SMS_HREF} className="underline">
+            <a href={WALK_AND_TALK_SMS_HREF} className="underline">
               {TEXT_NUMBER_DISPLAY}
             </a>
           </p>
