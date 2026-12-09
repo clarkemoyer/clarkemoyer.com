@@ -1,0 +1,19 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "QUO_WEBHOOK_SECRET": "whsec_...",
+    "QUO_API_KEY": "...",
+    "QUO_API_BASE": "https://api.openphone.com/v1",
+    "QUO_FROM_NUMBER": "+15202228104",
+    "QUO_USER_ID": "US...",
+    "ROUTINE_FIRE_URL": "https://api.anthropic.com/v1/claude_code/routines/trig_.../fire",
+    "ROUTINE_TOKEN": "sk-ant-oat01-...",
+    "RELAY_DRAFT_KEY": "long random string shared with the routine",
+    "APPROVAL_SIGNING_KEY": "long random string, relay only",
+    "TEAMS_WORKFLOW_URL": "https://...logic.azure.com/... (Teams Workflows webhook)",
+    "PUBLIC_BASE_URL": "https://<app>.azurewebsites.net",
+    "CLARKE_NUMBERS": "+1XXXXXXXXXX"
+  }
+}
