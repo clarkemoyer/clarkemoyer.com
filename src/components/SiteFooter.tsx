@@ -166,7 +166,7 @@ export default function SiteFooter() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:px-8">
           <div className="space-y-2 lg:max-w-xl">
             <p className="text-gray-300">
-              Copyright © 2010–2026 Clarke Moyer. Hosted on Free For Charity Hosting.
+              Copyright © 2010–{new Date().getFullYear()} Clarke Moyer. Hosted on Free For Charity Hosting.
             </p>
             <p className="text-xs leading-relaxed text-gray-400">
               This site contains affiliate links. As an Amazon Associate I earn from qualifying

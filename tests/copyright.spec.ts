@@ -6,8 +6,8 @@ test.describe('Footer', () => {
     const footer = page.locator('footer')
     await expect(footer).toContainText('©')
     await expect(footer).toContainText('2010')
-    // Year range is static in footer (2010-2026); if footer becomes dynamic update this test
-    await expect(footer).toContainText('2026')
+    // The end year comes from the build date
+    await expect(footer).toContainText(`2010–${new Date().getFullYear()}`)
   })
 
   test('privacy and cookie policy links present when consent PR merged', async ({ page }) => {
